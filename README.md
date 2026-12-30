@@ -1,5 +1,7 @@
 # Seam
 
+**English** | [简体中文](README.zh-CN.md)
+
 > **One keyboard. Two languages. No manual switching.**
 
 Seam is an experimental, context-aware input method for Windows with a simple ambition: make switching languages as natural as switching thoughts. Write English, type Chinese in Pinyin, and mix both in the same sentence without deliberately changing keyboards. The engine works locally, placing its best interpretation directly into the application you are typing in.
