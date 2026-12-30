@@ -51,4 +51,4 @@ Seam 的首个已完成版本基于原 Duet 4.0 测试版；原安装包内仍�
 - `duet3/`：模型权重、词汇资源、离线输入引擎工具及训练数据准备工具。
 - [构建与测试说明](ime/README.md) · [评估结果](ime/EVALUATION.md) · [第三方声明](Notices.txt)。
 
-为便于复现，此源码快照保留原 Duet 内部名称。Windows 可下载安装包正在准备为预发行版本。
+为便于复现，此源码快照保留原 Duet 内部名称。[下载 Windows 测试版](https://github.com/yshao641-eng/Seam/releases/tag/v4.0.0-beta)。

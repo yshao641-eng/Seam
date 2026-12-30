@@ -51,4 +51,4 @@ If this is a problem you care about, star the project and follow its development
 - `duet3/` — model weights, vocabulary assets, offline input engine utilities and training-data preparation tools.
 - [Build and test instructions](ime/README.md) · [Evaluation](ime/EVALUATION.md) · [Third-party notices](Notices.txt).
 
-The source snapshot retains the original internal Duet names for reproducibility. The downloadable Windows package is being prepared as a pre-release.
+The source snapshot retains the original internal Duet names for reproducibility. [Download the Windows beta](https://github.com/yshao641-eng/Seam/releases/tag/v4.0.0-beta).
