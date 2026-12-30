@@ -1,0 +1,215 @@
+# Casual writing, mixed phrases and words with more than one meaning
+wozhenfule|我真服了
+woyaoxiaosile|我要笑死了
+xiaosirenle|笑死人了
+xiaobuhuole|笑不活了
+woxiaobuhuole|我笑不活了
+woyaobeixiaosile|我要被笑死了
+woshizhenmeibengzhu|我是真没绷住
+zheshishenmeshencaozuo|这是什么神操作
+wodetianya|我的天呀
+nianqingrenbujiangwude|年轻人不讲武德
+taishangtoulelo|太上头了咯
+taixiatoule|太下头了
+taishangtouleshiba|太上头了是吧
+woxiangbailanle|我想摆烂了
+jintianbuxiangshangban|今天不想上班
+woxiangmoyuyixia|我想摸鱼一下
+niyetaipingleba|你也太拼了吧
+niyetailihaileba|你也太厉害了吧
+nizhegechihuo|你这个吃货
+taishuaileba|太帅了吧
+wozhishixiangshuigejiao|我只是想睡个觉
+zhebushiwoxiangyaode|这不是我想要的
+wozhendehuixie|我真的会谢
+wozhendehuixiehanzi|我真的会写汉字
+wozhendehuixieyoujian|我真的会写邮件
+wozhendexiele|我真的谢了
+nihaoxianga|你好香啊
+wozhenxiangqu|我真想去
+woqianbaokongle|我钱包空了
+wodejianpanhuaile|我的键盘坏了
+woxiangtizuqiule|我想踢足球了
+mingtianqudayumaoqiuba|明天去打羽毛球吧
+womaileliangpingfajiao|我买了两瓶发胶
+yipingfajiao|一瓶发胶
+miantuanhaiyaofajiaoduojiu|面团还要发酵多久
+wanshangchishuijiaoba|晚上吃水饺吧
+woxiangzaodianshuijiao|我想早点睡觉
+woyaodianwaimai|我要点外卖
+woxianghenaincha|我想喝奶茶
+woxiangheniacha|我想喝奶茶
+woxianghemeishikafei|我想喝美式咖啡
+woxiangchimalatang|我想吃麻辣烫
+shuidonga|谁懂啊
+shuidongawoyaoxiaosile|谁懂啊我要笑死了
+woyuandipofangle|我原地破防了
+yijingpofangle|已经破防了
+wokeyichiguama|我可以吃瓜吗
+chiguaqunzhong|吃瓜群众
+wobulijiedandashouzhenhan|我不理解但大受震撼
+buyaotailipule|不要太离谱了
+nishirenzhen de ma|你是认真的吗
+wozhenshige XiaoChou|我真是个 XiaoChou
+wobuxiangneijuanle|我不想内卷了
+woyaoxiabanne|我要下班呢
+shuanqle|栓Q了
+wozhendeshuanq|我真的栓Q
+juejuezi|绝绝子
+aiyomaya|哎呦妈呀|哎哟妈呀
+aiyaweishenmea|哎呀为什么啊
+zheboyouyidianlihai|这波有一点厉害
+wochibuxiale|我吃不下了
+wokunshile|我困死了
+wokunsile|我困死了
+我想买一瓶fajiao|我想买一瓶发胶
+I dont want to chi fan|I don't want to 吃饭
+I dont want to eat shuijiao|I don't want to eat 水饺
+I ordered a plate of shuijiao|I ordered a plate of 水饺
+lets play yumaoqiu|let's play 羽毛球
+youre so funny|you're so funny
+my friend lets me play|my friend lets me play
+please send the link|please send the link
+lets meet at the mall|let's meet at the mall
+my shell script works|my shell script works
+# Ordinary words that resemble a casual phrase
+taipingyang|太平洋
+shijietaipingle|世界太平了
+niyetaipinleba|你也太拼了吧
+niyetaipingle|你也太拼了
+you name it|you name it
+you can do it|you can do it
+ni you kong ma|你有空吗
+you kong ma|有空吗
+you shenme|有什么
+wo you yige wenti|我有一个问题
+spoken english rushi|spoken english rushi
+# Pinyin with spaces, title-case phrases and English names
+nihao, wo de ming zi shi Hardy, jin nian wo shi liu sui le|你好, 我的名字是 Hardy, 今年我十六岁了
+zhen de ma|真的吗
+xie xie ni|谢谢你
+zen me ban|怎么办
+he shui|喝水
+he was here|he was here
+bie guan wo|别管我
+shui jiao|睡觉
+bu shi ba|不是吧
+beijing da xue|北京大学
+nihao mingtian womenqu na|你好明天我们去哪
+woyaochi fan|我要吃饭
+women jintian qu chi fan ba|我们今天去吃饭吧
+women qu chi fan|我们去吃饭
+women are great|women are great
+Wo ai ni|我爱你
+Ni hao|你好
+Nihao, how are you?|你好, how are you?
+Woxiangdayumaoqiule|我想打羽毛球了
+Beijing Shanghai Hardy James|Beijing Shanghai Hardy James
+I like AI and ChatGPT|I like AI and ChatGPT
+my email is nihao@example.com|my email is nihao@example.com
+nihao.github.io|nihao.github.io
+dont.com|dont.com
+dont. I mean it.|don't. I mean it.
+nihao. How are you?|你好. How are you?
+# Homophones inside casual and formal sentences
+shesile|社死了
+yishunjianshesile|一瞬间社死了
+wodetongxuemendouzhidaowoshesile|我的同学们都知道我社死了
+wozhendebengbuzhule|我真的绷不住了
+zheshitaijuele|这事太绝了|这是太绝了
+wozhendeshifule|我真的是服了
+tazhijiepofangle|他直接破防了
+ranhouwojiupofangle|然后我就破防了
+shenmewanyier|什么玩意儿
+wokaizhezhongwanxiaoganma|我开这种玩笑干嘛
+nixianzaiyoukongma|你现在有空吗
+wozhecizhenmeibengzhu|我这次真没绷住
+woyaoqumoyule|我要去摸鱼了
+wozhendebuxiangjuanle|我真的不想卷了
+niyetaijuanleba|你也太卷了吧
+wozhendebuxiangshangbanle|我真的不想上班了
+wozhendeshuibuzhe|我真的睡不着
+zheyeshuo buzhun|这也说不准
+zhebumingbai|这不明白
+nihao...@example.com|nihao...@example.com
+dont... I mean it.|don't... I mean it.
+leli|leli
+wobaole|我饱了
+wobaoleyigeban|我报了一个班
+wozhendexinlenidexie|我真的信了你的邪
+zhecixinnidexie|这次信你的邪
+huijianla|回见啦
+juejuede|绝绝的
+woshuibuzhe|我睡不着
+wozhaobuzhe|我找不着
+wozhendekandaole|我真的看到了
+woyaokaibaile|我要开摆了
+woyishijianjingwuyuningye|我一时间竟无语凝噎
+# Continuous input and actual space boundaries, including false friends
+dahaixianfanxiaochitang|大海掀翻小池塘
+dahai xianfan xiaochitang|大海掀翻小池塘
+da hai xian fan xiao chi tang|大海掀翻小池塘
+dahai xianfanle xiaochitang|大海掀翻了小池塘
+wozhongwuchidehaixianfan|我中午吃的海鲜饭
+jingchazhuazhulexianfan|警察抓住了嫌犯
+tabuke liyu|他不可理喻
+wolegedou|我勒个豆
+wozhendelegedou|我真的勒个豆
+nizhegelaoliu|你这个老六
+nizheye taichouxiangleba|你这也太抽象了吧
+zheye taichouxiangleba|这也太抽象了吧
+taichouxiangle|太抽象了
+woyoubeixiaodao|我有被笑到
+woyidianyebuxiangdong|我一点也不想动
+zenmehuizheyang|怎么会这样
+wozhendefulenile|我真的服了你了
+wozhendexiaolale|我真的笑拉了
+mingmingkeyikaolianchifan|明明可以靠脸吃饭
+buzhidaozaiganma|不知道在干嘛
+xianzaiwogaizenmeban|现在我该怎么办
+zundujiadu|尊嘟假嘟
+nashibushizundujiadu|那是不是尊嘟假嘟
+wozhenmeibengzhule|我真没绷住了
+xswl|笑死我了
+yyds|永远的神
+woxianggaoqian|我想搞钱
+nizheshiganma|你这是干嘛
+ganzijixiang gandeshi|干自己想干的事
+songchigan|松弛感
+tazhegesongchigantaijuele|他这个松弛感太绝了
+shenmeshi songchigan|什么是松弛感
+woyejue de ting haode|我也觉得挺好的
+zheyetaishangtouleshiba|这也太上头了是吧
+henhennanie le|狠狠拿捏了
+zhejiushinisuo de|这就是你说的
+wozhendechibuxiale|我真的吃不下了
+shabushi|啥不是
+weigongzuofachou|为工作发愁
+weishaya|为啥呀
+nizaishuosha|你在说啥
+haiyoushahaode|还有啥好的
+yousha haochide|有啥好吃的
+buzhidaochisha|不知道吃啥
+shashihouqu|啥时候去
+wozhendekuaifengle|我真的快疯了
+shazihehaishui|沙子和海水
+shamozhongdelvzhou|沙漠中的绿洲
+tashiyigeshagua|他是一个傻瓜
+# Keep names, noun compounds and real financial vocabulary literal
+laoliushiwodelaoshi|老刘是我的老师
+zuotianwomenpengdaolelaoliu|昨天我们碰到了老刘
+gerensuodeshui|个人所得税
+suodeshui|所得税
+zhegefangfayouxiao|这个方法有效
+# English runs with occasional misspellings, names and code switches
+We are developiong the app|We are developiong the app
+I have an appetitie today|I have an appetitie today
+I think shanna should go|I think shanna should go
+I think de lunde bar|I think de lunde bar
+I said maime today|I said maime today
+Cécile and José are here|Cécile and José are here
+We met Élodie at the café|We met Élodie at the café
+I like nihao|I like 你好
+Do you like liyu|Do you like 鲤鱼
+I want to buy fajiao|I want to buy 发胶
+I went to the daxue|I went to the 大学

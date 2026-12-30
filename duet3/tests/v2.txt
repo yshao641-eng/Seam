@@ -1,0 +1,73 @@
+nihao, how are you?|你好, how are you?
+Let's meet mingtian|Let's meet 明天
+wo ai ni|我爱你
+ni hao ma|你好吗
+wo xiang chi fan|我想吃饭
+wo jintian hen kaixin|我今天很开心
+nihaoshijie|你好世界
+jintiantianqihenhao|今天天气很好
+Hello nihao world|Hello 你好 world
+I love you|I love you
+I am going to the office|I am going to the office
+mingtian at noon|明天 at noon
+xiexie|谢谢
+zaijian|再见
+wo|我
+ni|你
+nihao ma|你好吗
+wo yao he kafei|我要喝咖啡
+woxiangqubeijing|我想去北京
+ni zai gan shen me|你在干什么
+this is my email nihao@example.com|this is my email nihao@example.com
+wo shi zhongguoren|我是中国人
+wo xiang ni|我想你
+zhongwen English|中文 English
+woaini|我爱你
+nihaoma|你好吗
+wo jin tian hen kai xin|我今天很开心
+nine women in chile|nine women in chile
+https://example.com/nihao|https://example.com/nihao
+constructor|constructor
+wo men ming tian jian|我们明天见
+wo xiang yao yi bei kafei|我想要一杯咖啡
+zhe shi yi ge test|这是一个 test
+wo xiang mai yige iPhone|我想买一个 iPhone
+wo xihuan ting yinyue|我喜欢听音乐
+ni ming tian you kong ma|你明天有空吗
+jintian wo hen mang|今天我很忙
+can you help me|can you help me
+what are you doing|what are you doing
+see you tomorrow|see you tomorrow
+wodemingzishi hardy, jinnianwoshiliusuile|我的名字是 hardy, 今年我十六岁了
+jinnianwoshiliusuile|今年我十六岁了
+wojinnianshiliusuile|我今年十六岁了
+jinnianwoshijiusuile|今年我十九岁了
+jinnianwoshisui|今年我十岁
+jinnianwoshiyisuile|今年我十一岁了
+woershiliusui|我二十六岁
+woshishiliusuile|我是十六岁了
+wo shi liu sui le|我十六岁了
+aiyouwoqu|哎呦我去
+aiyowoqu|哎呦我去
+ai you wo qu|哎呦我去
+aiyouwoquzheyetailipule|哎呦我去这也太离谱了
+wozhendefule|我真的服了
+xiaosiwole|笑死我了
+jinnianwozaofanchideshi egg zhongwuchudeshi|今年我早饭吃的是 egg 中午吃的是
+jintianwozaofanchideshi egg zhongwuchudeshi rice|今天我早饭吃的是 egg 中午吃的是 rice
+zhongwuchufan|中午吃饭
+zhongwuchushenme|中午吃什么
+zhongwuchudeshi|中午吃的是
+zhongwu chu de shi|中午吃的是
+zhongwuchumen|中午出门
+zhongwuchufa|中午出发
+zhongwuchufale|中午出发了
+zhongwuchudeshishu|中午出的是书
+zhongwuchudeshi book|中午出的是 book
+zhongwuchudeshiyibenshu|中午出的是一本书
+woxianghrkafei|我想喝咖啡
+woxianghekafei|我想喝咖啡
+chudeshi|出的是
+aiyouwoqy|哎呦我去
+aiyouwoquzhendefule|哎呦我去真的服了
+woxiangchufan|我想吃饭

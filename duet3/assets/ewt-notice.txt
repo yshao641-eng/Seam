@@ -1,0 +1,75 @@
+# License/Copyright
+
+Universal Dependencies English Web Treebank annotations © 2013-2021
+by The Board of Trustees of The Leland Stanford Junior University.
+All Rights Reserved.
+
+The annotations and database rights of the Universal Dependencies
+English Web Treebank are licensed under a
+Creative Commons Attribution-ShareAlike 4.0 International License.
+
+You should have received a copy of the license along with this
+work. If not, see <http://creativecommons.org/licenses/by-sa/4.0/>.
+
+The underlying texts come from various sources collected for the
+LDC English Web Treebank. Some parts are in the public domain.
+Portions may be © 2012 Google Inc., © 2011 Yahoo! Inc.,
+© 2012 Trustees of the University of Pennsylvania and/or
+© other original authors.
+# Acknowledgments
+
+Annotation of the Universal Dependencies English Web Treebank was carried out by
+(in order of size of contribution):
+
+ - Natalia Silveira
+ - Timothy Dozat
+ - Sebastian Schuster
+ - Miriam Connor
+ - Marie-Catherine de Marneffe
+ - Nathan Schneider
+ - Ethan Chi
+ - Samuel Bowman
+ - Christopher Manning
+ - Hanzhi Zhu
+ - Daniel Galbraith
+ - John Bauer
+
+Creation of the CoNLL-U files, including calculating UPOS, feature, and lemma
+information was primarily done by
+
+ - Sebastian Schuster
+ - Natalia Silveira
+
+The construction of the Universal Dependencies English Web Treebank was
+partially funded by a gift from Google, Inc., which we gratefully acknowledge.
+
+
+# Citations
+
+You are encouraged to cite this paper if you use the Universal Dependencies
+English Web Treebank:
+
+    @inproceedings{silveira14gold,
+      year = {2014},
+      author = {Natalia Silveira and Timothy Dozat and Marie-Catherine de
+		  Marneffe and Samuel Bowman and Miriam Connor and John Bauer and
+		  Christopher D. Manning},
+      title = {A Gold Standard Dependency Corpus for {E}nglish},
+      booktitle = {Proceedings of the Ninth International Conference on Language
+        Resources and Evaluation (LREC-2014)}
+    }
+
+
+=== Machine-readable metadata (DO NOT REMOVE!) ================================
+Data available since: UD v1.0
+License: CC BY-SA 4.0
+Includes text: yes
+Genre: blog social reviews email web
+Lemmas: automatic with corrections
+UPOS: converted with corrections
+XPOS: manual native
+Features: converted with corrections
+Relations: manual native
+Contributors: Silveira, Natalia; Dozat, Timothy; Manning, Christopher; Schuster, Sebastian; Chi, Ethan; Bauer, John; Connor, Miriam; de Marneffe, Marie-Catherine; Schneider, Nathan; Bowman, Sam; Zhu, Hanzhi; Galbraith, Daniel; Bauer, John
+Contributing: here source
+Contact: syntacticdependencies@lists.stanford.edu

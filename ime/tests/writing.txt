@@ -1,0 +1,198 @@
+# No final space or Enter. The settled inline text must be sufficient.
+dahaixianfanxiaochitang|大海掀翻小池塘
+dahai xianfan xiaochitang|大海掀翻小池塘
+wo⏳xiangda⏳yumaoqiule|我想打羽毛球了
+jinnianwoshiliusuile|今年我十六岁了
+jinnianwozaofanchideshi egg zhongwuchudeshi|今年我早饭吃的是 egg 中午吃的是
+wodefajiao|我的发胶
+miantuanzaifajiao|面团在发酵
+aiyouwoqu|哎呦我去
+wo xiang da yu mao qiu le|我想打羽毛球了
+wo ai ni|我爱你
+nihao, how are you?|你好, how are you?
+nihao,how are you?|你好, how are you?
+I dont want to eat shuijiao|I don't want to eat 水饺
+i dont want to eat shuijiao|I don't want to eat 水饺
+i want to buy fajiao|I want to buy 发胶
+dont|don't
+dont⏳|don't
+dont⏳⎋|dont
+teh⎋|teh
+wodefajiao⏳⎋|wodefajiao
+nihao⏳⤷|nihao
+wodefajiae⌫o|我的发胶
+nihao woaini|你好我爱你
+nihao␣woaini|你好 我爱你
+I love nihao and English|I love 你好 and English
+# Sentence punctuation and spacing
+hello,how are you?|Hello, how are you?
+hello , how are you ?|Hello, how are you?
+hello    world|Hello world
+i dont know. she is fine.|I don't know. She is fine.
+i dont know.she is fine.|I don't know. She is fine.
+hello how are you⏎|Hello, how are you?
+hey how are you.|Hey, how are you?
+yes i am happy⏎|Yes, I am happy.
+however i agree⏎|However, I agree.
+i like apples⏎|I like apples.
+my name is Hardy⏎|My name is Hardy.
+does she like music⏎|Does she like music?
+can you help me⏎|Can you help me?
+i like cats  |I like cats. 
+i like cats  they are cute.|I like cats. They are cute.
+i like 3.14 and 8:30|I like 3.14 and 8:30
+nihaoma⏎|你好吗？
+nihaoma.|你好吗？
+nihao,wojintianhenkaixin.|你好，我今天很开心。
+nihao!woxiangdayumaoqiule.|你好！我想打羽毛球了。
+wojintianhenkaixin⏎|我今天很开心。
+wojintianhenkaixin  |我今天很开心。
+wojintianhenkaixin, nihaoma?|我今天很开心，你好吗？
+wojintianhenkaixin.nihaoma?|我今天很开心。你好吗？
+wojintianhenkaixin. nihaoma?|我今天很开心。你好吗？
+woxiangdayumaoqiule⏎|我想打羽毛球了。
+# Grammar and case
+i like to learn english and chinese|I like to learn English and Chinese
+she dont like it|She doesn't like it
+he dont know|He doesn't know
+they is happy|They are happy
+you was right|You were right
+we has a apple|We have an apple
+i bought a orange.|I bought an orange.
+i ate an banana.|I ate a banana.
+it is a honest mistake|It is an honest mistake
+i have an university degree|I have a university degree
+he go to school every day.|He goes to school every day.
+she play tennis.|She plays tennis.
+he watch tv.|He watches tv.
+he study math.|He studies math.
+they likes to play|They like to play
+i has a question|I have a question
+i am go to school⏎|I am going to school.
+i didnt went home|I didn't go home
+i didnt ate today|I didn't eat today
+i have went there|I have gone there
+i can plays tennis.|I can play tennis.
+why did she went there?|Why did she go there?
+can he play tennis?|Can he play tennis?
+if i were you|If I were you
+they were ready|They were ready
+i can make it work|I can make it work
+its raining|It's raining
+the dog wagged its tail.|The dog wagged its tail.
+lets go now|Let's go now
+we were going home|We were going home
+# Spelling
+i dont knwo|I don't know
+thsi is teh answer|This is the answer
+i want to swtich langauges|I want to switch languages
+i cant beleive it|I can't believe it
+teh quikc borwn fox|The quick brown fox
+i like my keybaord|I like my keyboard
+i will recieve it tomorow|I will receive it tomorrow
+i thnk tihs is awsome|I think this is awesome
+i am developiong the app|I am developing the app
+# Keep the user's voice, proper names and technical text
+i think shanna should go|I think shanna should go
+i use GitHub and iPhone|I use GitHub and iPhone
+i like OpenAI|I like OpenAI
+lol|lol
+soooo cool|soooo cool
+btw i gotta go|btw I gotta go
+omg thats awesome|omg that's awesome
+dont@example.com|dont@example.com
+dont.com|dont.com
+www.google.com|www.google.com
+https://example.com/nihao|https://example.com/nihao
+hi dont@example.com|Hi dont@example.com
+nihao_test|nihao_test
+dont-change-this|dont-change-this
+/nihao/dont|/nihao/dont
+@dont|@dont
+# Special checks for mixed numbers, punctuation and file names
+report.pdf|report.pdf
+i saved report.pdf today.|I saved report.pdf today.
+nihao, how are you? i am fine.|你好, how are you? I am fine.
+# Protect real words and structured tokens when editing a whole phrase.
+Laura and I are friends.|Laura and I are friends.
+John and I were studying.|John and I were studying.
+the email by you is fine.|The email by you is fine.
+there are a few|There are a few
+there are a lot of people|There are a lot of people
+my canon t2i stops working.|My canon t2i stops working.
+these cleanings are quick|These cleanings are quick
+pretty spendy|Pretty spendy
+thatd be nice|thatd be nice
+he said "hello."|He said "hello."
+she said "how are you?"|She said "how are you?"
+(hello.)|(Hello.)
+Are you there.?|Are you there?
+are you there...|Are you there...
+what about you...?|What about you...?
+i like it :)|I like it :)
+my.name@example.com|my.name@example.com
+firstname.lastname@company.org|firstname.lastname@company.org
+abc...@example.org|abc...@example.org
+nihao.foo@example.cn|nihao.foo@example.cn
+we use report.htm now|We use report.htm now
+a.b@example.edu|a.b@example.edu
+# Grammar in longer sentences and punctuation when languages mix.
+the dog are really cute|The dog is really cute
+the dogs is really cute.|The dogs are really cute.
+the little boy go to school.|The little boy goes to school.
+the students was there yesterday.|The students were there yesterday.
+my dog dont like it|My dog doesn't like it
+these is my books|These are my books
+this are a good idea.|This is a good idea.
+i dont no how to do it|I don't know how to do it
+a box of books is fine|A box of books is fine
+the students in the class are happy|The students in the class are happy
+the things that are important|The things that are important
+i was here|I was here
+you are good at this|You are good at this
+he go to work every day.|He goes to work every day.
+wodemingzishi hardy,jinnianwoshiliusuile.|我的名字是 hardy，今年我十六岁了。
+jinnianwozaofanchideshi egg zhongwuchudeshi rice.|今年我早饭吃的是 egg 中午吃的是 rice。
+i dont wanna eat shuijiao.|I don't wanna eat 水饺.
+wo xiang chi egg,ni ne?|我想吃 egg，你呢？
+i dont watn to eat shuijiao today.|I don't want to eat 水饺 today.
+# Both words are still in the live phrase when the next reading arrives.
+wozaixueyingyukouyu,liyu|我在学英语口语，俚语
+wozaixueyingyukouyu.liyu|我在学英语口语。俚语
+womendehuatishiwaijiao,liyu|我们的话题是外交，礼遇
+womendouzaidiaoyu,liyu|我们都在钓鱼，鲤鱼
+ta zai shuo fangyan,liyu|他在说方言，俚语
+we discussed english slang,liyu|We discussed English slang, 俚语
+we discussed diplomacy,liyu|We discussed diplomacy, 礼遇
+we talked about fishing,liyu|We talked about fishing, 鲤鱼
+we are studying local slang and dialects,liyu|We are studying local slang and dialects, 俚语
+wojintianhenkaixin,nine?|我今天很开心，你呢？
+we meet at nine|We meet at nine
+woqu chongqing|我去重庆
+wo yao qu chongqing|我要去重庆
+wodemingzishi hardy, jinnianwoshiliusuile|我的名字是 hardy，今年我十六岁了
+wodemingzishi Alice, jinnianwoshiersuile|我的名字是 Alice，今年我十二岁了
+wodemingzishi Hardy,jinnianwoshijiusuile|我的名字是 Hardy，今年我十九岁了
+wodemingzishi Hardy,jinnianwoshishiliusuile|我的名字是 Hardy，今年我是十六岁了
+i think these is good.|I think these are good.
+i am happy but i am tired|I am happy, but I am tired
+i want to go home but i cant.|I want to go home, but I can't.
+i dont   want to go|I don't want to go
+i want to  go home|I want to go home
+i want to eat shuijiao today⏎|I want to eat 水饺 today.
+we should meet at 3.30 pm.|We should meet at 3.30 pm.
+foo.bar/baz|foo.bar/baz
+i like my keybaord and my phone|I like my keyboard and my phone
+helllo, how are you?|Hello, how are you?
+i need a tcket|I need a ticket
+i made a mistkae|I made a mistake
+i was wonderring|I was wondering
+i dont know how to closse the window.|I don't know how to close the window.
+i like this sentnce|I like this sentence
+i need some spce|I need some space
+the managemet team|The management team
+we are developiong a new app|We are developing a new app
+anyone have a minute⏎|Anyone have a minute?
+anybody know what time it is⏎|Anybody know what time it is?
+the pilot evacuates the plane.|The pilot evacuates the plane.
+i want to try the new restraunt.|I want to try the new restaurant.

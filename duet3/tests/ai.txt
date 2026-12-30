@@ -1,0 +1,115 @@
+# Regression cases from feedback
+woxiangdayumaoqiule|我想打羽毛球了
+wodefajiao|我的发胶
+wo xiang da yu mao qiu le|我想打羽毛球了
+wo de fa jiao|我的发胶
+# Same spellings, different contexts
+miantuanzaifajiao|面团在发酵
+wo jue de mian tuan zai fa jiao|我觉得面团在发酵
+fajiaodemianbao|发酵的面包
+wodefajiaoshijian|我的发酵时间
+womaileyipingfajiao|我买了一瓶发胶
+wodefajiaoyongwanle|我的发胶用完了
+wodefajiaozainali|我的发胶在哪里
+zheshinidefajiaoma|这是你的发胶吗
+wo xiang chi shui jiao|我想吃水饺
+wo xiang shui jiao|我想睡觉
+wozhendehuixie|我真的会谢
+wozhendehuixiezi|我真的会写字
+woxianghecha|我想喝茶
+woxiangheniyiqiqu|我想和你一起去
+woxiangdalangqiu|我想打篮球
+woxiangdawangqiu|我想打网球
+woxiangdapingpangqiu|我想打乒乓球
+woxiangdabingpangqiu|我想打乒乓球
+woxiangdaqiu|我想打球
+woxiangdafeijiqubeijing|我想搭飞机去北京
+wo yao qu chao shi|我要去超市
+wodekuaididaole|我的快递到了
+zheshiyigenanti|这是一个难题
+# Chat
+zheboyingmale|这波赢麻了
+bengbuzhule|绷不住了|蚌埠住了
+yeqinghui|爷青回
+zundujiadu|尊嘟假嘟
+niubiya|牛逼呀
+taihaoxiaole|太好笑了
+wocaozhenshifuleni|卧槽真是服了你
+zhenshitaishuaile|真是太帅了
+xswl|笑死我了
+yyds|永远的神
+# Unspaced and spaced typing slips
+woxiamgdayumaoqiule|我想打羽毛球了
+woxiangdayumaoqiile|我想打羽毛球了
+woxiangdalamqiule|我想打篮球了
+wo xianh da yu mao qiu le|我想打羽毛球了
+wo xiamg da yu mao qiu le|我想打羽毛球了
+wodefajio|我的发胶
+wodefajao|我的发胶
+wo de fa jaio|我的发胶
+woxiamgdayumaoqiulw|我想打羽毛球了
+woxiangdayumaoqiilw|我想打羽毛球了
+woxiamgquchifam|我想去吃饭
+woxiamgquchihuoguoel|我想去吃火锅了
+wohwnxiangquchihuoguo|我很想去吃火锅
+# Code switching, punctuation and casing
+I want to eat shuijiao|I want to eat 水饺
+I want to buy fajiao|I want to buy 发胶
+I think wo yinggai qu shuijiao le|I think 我应该去睡觉了
+wo yao he coffee|我要喝 coffee
+I want to play yumaoqiu|I want to play 羽毛球
+tbh wo zhen de fu le|tbh 我真的服了
+nihao can you help me|你好 can you help me
+let us go chi fan ba|let us go 吃饭吧
+xiawuwohe Alex qu dayumaoqiu|下午我和 Alex 去打羽毛球
+Hey! woxiangdayumaoqiule 🏸|Hey! 我想打羽毛球了 🏸
+woxianghe ni yiqudayumaoqiu|我想和你一起打羽毛球
+发胶 wodefajiao|发胶我的发胶
+我的fajiao|我的发胶
+面团在fajiao|面团在发酵
+woxiangchishuijiao, how about you?|我想吃水饺, how about you?
+wodefajiao。miantuanzaifajiao。|我的发胶。面团在发酵。
+# Joined long Pinyin
+jintiantianqihenhaowoxianggenwodepengyouyiqichuqudayumaoqiuranhouwomenkeyiyiqiquchihuoguoniyaoyiqilaima|今天天气很好我想跟我的朋友一起出去打羽毛球然后我们可以一起去吃火锅你要一起来吗
+jintianwoxiangqugongyuansanburanhouhuijiachifanwanshangwohaixianghepengyouyiqidalanqiuranhouhuijiashuijiao|今天我想去公园散步然后回家吃饭晚上我还想和朋友一起打篮球然后回家睡觉
+# Word boundaries, homophones after English, and less common chat expressions
+wodemingzishiHardy, jinnianwo16suile|我的名字是Hardy, 今年我16岁了
+wojinnian16suile|我今年16岁了
+wojinnian16sui|我今年16岁
+wanshang7dianbanjian|晚上7点半见
+jintian 7 dian ban jian|今天 7 点半见
+mingtianxiawu 5 dian jian|明天下午 5 点见
+nihaoHardy|你好Hardy
+woxiangmaiyigeiPhone|我想买一个iPhone
+woxiangmai2beinaicha|我想买2杯奶茶
+woquguo3ci|我去过3次
+woxihuanChatGPT|我喜欢ChatGPT
+mingtianwoquStarbucks|明天我去Starbucks
+I ordered shuijiao|I ordered 水饺
+I bought shuijiao|I bought 水饺
+can we order shuijiao|can we order 水饺
+I want to shuijiao|I want to 睡觉
+wo xiang shuijiao|我想睡觉
+zhongwuchudeshiyidaoti|中午出的是一道题
+zhongwuchudeshiyizhangpai|中午出的是一张牌
+zhongwuchudeshitianqiyubao|中午出的是天气预报
+woxiangchumen|我想出门
+woxiangchuchai|我想出差
+tajiushigexianyanbao|他就是个显眼包
+taijuela|太绝啦
+wanzun|挽尊
+woyijingbengbuzhule|我已经绷不住了
+wozhijiehaojiahuo|我直接好家伙
+aiyouwei|哎呦喂
+woliekaile|我裂开了
+jiarenmenshuidonga|家人们谁懂啊
+woyaomoyule|我要摸鱼了
+zheyetailipuleba|这也太离谱了吧
+# Unknown English terms stay out of model context
+Hello wodefajiao|Hello 我的发胶
+Hey, wodefajiao|Hey, 我的发胶
+A bottle of fajiao|A bottle of 发胶
+I need a bottle of fajiao|I need a bottle of 发胶
+一瓶fajiao|一瓶发胶
+I want jiaozi|I want 饺子
+I want to go mingtiam|I want to go 明天

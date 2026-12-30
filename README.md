@@ -43,4 +43,10 @@ A language-agnostic writing layer that understands intent rather than forcing us
 
 If this is a problem you care about, star the project and follow its development.
 
-**Status:** initial release preparation. The source and downloadable beta package are being added separately.
+## Source and architecture
+
+- `ime/` — native Windows TSF service, C++ input engine, packaging and regression tests.
+- `duet3/` — model weights, vocabulary assets, offline input engine utilities and training-data preparation tools.
+- [Build and test instructions](ime/README.md) · [Evaluation](ime/EVALUATION.md) · [Third-party notices](Notices.txt).
+
+The source snapshot retains the original internal Duet names for reproducibility. The downloadable Windows package is being prepared as a pre-release.

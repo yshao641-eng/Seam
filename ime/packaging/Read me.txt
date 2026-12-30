@@ -1,0 +1,168 @@
+Duet   •   English + 拼音   •   Windows 4.0 beta
+
+START TYPING
+
+1. Open Settings → Time & language → Language & region. Add Chinese
+   (Simplified, China) with Basic typing if it is missing. You can keep
+   your current display language.
+2. Run Duet-IME-Setup.exe. Windows asks for administrator approval to
+   register the text service. This beta is unsigned. Only install a copy
+   you trust. Setup keeps your current default keyboard.
+3. Reopen your writing app. Press Windows + Space once to select
+   Duet · English + 拼音. You can leave it selected while switching
+   between English and lowercase Pinyin in the same sentence.
+
+If Duet is missing, go to the language options for Chinese (Simplified,
+China), open Keyboards → Add a keyboard and choose Duet. If another
+account approved setup, do this for your own Windows user. Sign out and
+back in if the list has not refreshed. Windows 10 calls the first settings
+page Language.
+
+TRY THIS IN A BLANK NOTEPAD DOCUMENT
+
+Simply type. Keep going or pause for a moment. Duet puts its best reading
+directly into your writing. No confirmation or candidate selection is
+needed. It can revise a few recent words while the phrase is still active.
+
+    dahaixianfanxiaochitang             大海掀翻小池塘
+    jinnianwoshiliusuile                今年我十六岁了
+    woxiangdayumaoqiule                 我想打羽毛球了
+    wodefajiao                          我的发胶
+    miantuanzaifajiao                   面团在发酵
+    aiyouwoqu                           哎呦我去
+    i dont want to eat shuijiao         I don't want to eat 水饺
+    she dont like it                    She doesn't like it
+    hello,how are you?                  Hello, how are you?
+    nihao,wojintianhenkaixin.           你好，我今天很开心。
+
+Use Space between English words and whenever you want to split a long
+Pinyin phrase. Duet manages spaces between the two languages. It can fix
+common spelling and agreement mistakes, insert some commas, and choose
+Chinese or English punctuation. Enter finishes a clear statement or
+question with punctuation when appropriate and reaches the application
+on the same keypress. In a chat, that may send the message immediately.
+In an editor, it normally starts a new line.
+
+WHEN YOU WANT CONTROL
+
+    Esc             Restore the spelling of the current or last live entry.
+    Shift + Enter   Keep the original spelling while composing.
+    Shift + Space   Force an actual space.
+    Backspace       Edit the current spelling or delete a character.
+    F2              Open alternatives for the word being typed, if needed.
+    Ctrl + Shift + F12   Turn document context on or off while typing.
+    Windows + Space      Return to your regular keyboard at any time.
+
+With alternatives open, press ↑, ↓ or Tab to move, then Enter to choose.
+You can also click an option. F2 or Esc closes this list. With it closed,
+arrows and Tab work normally. An app may provide its own candidate display.
+Clicking elsewhere or leaving the app ends the current correction. Esc
+cannot restore a phrase that has already been committed.
+
+SAME SPELLING, DIFFERENT PARAGRAPHS
+
+Paste one example into a fresh document, start a new line, then type liyu.
+The same four letters can produce a different word as the topic changes.
+
+    我们研究英语口语和地方方言。         俚语    slang
+    今天早上去鱼塘钓鱼。                 鲤鱼    carp
+    本次国事访问安排了隆重的接待和国宴。 礼遇    special treatment
+    专家分析了这项政策的好处和益处。     利于    be beneficial to
+
+PRIVACY AND LIMITS
+
+Duet runs locally. No account, internet connection, clipboard access or
+saved typing history is required. When Context is on, the keyboard can read
+up to 2,048 UTF-16 units before the caret in the same text field. It can
+consider the current paragraph and up to four earlier paragraphs. Duet
+uses that text to guide new input and leaves committed paragraphs alone.
+
+Context starts on. Use Ctrl + Shift + F12 while typing or open F2 and click
+Context to change it. With Context off, Duet stops requesting prior text.
+The live phrase can still guide the next word. Only the on/off preference
+is saved. Some applications can block contextual reads or preference changes.
+
+Duet skips password, PIN and private fields when the application identifies
+them. Some custom controls do not expose this information. Use your regular
+keyboard for sensitive information, source code and unsupported applications.
+Duet recognizes common URLs and email addresses, but cannot identify every
+structured field or name. It can miss a typo or change a word you intended.
+
+This beta targets Windows 10 version 1607 and newer, including Windows 11.
+The installer contains x86, x64 and ARM64 libraries. Testing used a simulated
+editor and Windows compatibility tools. Real Windows applications, including
+ARM64 apps, still need verification. Some custom, remote or sandboxed editors
+may not support Text Services Framework or may show their own composition UI.
+
+UNINSTALL OR UPDATE
+
+Switch keyboards with Windows + Space and close writing apps. In Settings →
+Apps → Installed apps, select Duet Input Method and Uninstall. On Windows 10
+use Apps & features. Restart if files were in use. Remove an older version
+before installing the next one.
+
+──────────────────────────────────────────────────────────────
+
+Duet   •   中英文混输   •   Windows 4.0 测试版
+
+开始使用
+
+1. 打开“设置 → 时间和语言 → 语言和区域”，添加“中文（简体，中国）”
+   并安装“基本键入”。无需更改 Windows 显示语言。
+2. 运行 Duet-IME-Setup.exe。注册输入服务需要管理员权限。此测试版未签名，
+   请仅安装来自可信来源的文件。安装程序会保留你原来的默认键盘。
+3. 重新打开记事本，按 Windows + 空格，选择“Duet · English + 拼音”。
+   之后直接输入小写拼音和英文即可，不用来回切换，也不用逐字选词。
+
+如果列表里没有 Duet，可在简体中文的语言选项里打开“键盘 → 添加键盘”。
+如果安装时用了其他管理员账号，请在自己的账号里添加。必要时注销再登录。
+
+直接打字
+
+继续输入或稍作停顿，Duet 会直接显示当前最合适的文字。它会根据后文调整
+正在输入的短语，自动处理部分拼写、语法、中英文间距和标点问题。
+
+    dahaixianfanxiaochitang          大海掀翻小池塘
+    woxiangdayumaoqiule              我想打羽毛球了
+    she dont like it                 She doesn't like it
+    nihao,wojintianhenkaixin.        你好，我今天很开心。
+
+在空白文档中粘贴“我们研究英语口语和地方方言。”，换行后输入 liyu，
+可以试出“俚语”。换一个文档，先输入“今天早上去鱼塘钓鱼。”，
+再换行输入 liyu，结果应为“鲤鱼”。
+
+空格可分隔英文单词或拼音。回车会在合适时补上句末标点，并直接执行
+原应用的换行或发送操作。在聊天窗口中，按一次回车就可能发送消息。
+
+需要调整时
+
+    Esc             恢复正在输入或刚刚自动更正的拼写。
+    Shift + 回车    保留正在输入的原文。
+    Shift + 空格    强制插入空格。
+    退格键          编辑当前拼写或删除一个字符。
+    F2              需要时查看其他写法。平时不显示候选框。
+    Ctrl + Shift + F12    打字时开关上下文功能。
+    Windows + 空格        切回原来的键盘。
+
+仅在候选框打开时，↑、↓ 或 Tab 用于移动，回车或单击可选定。
+按 F2 或 Esc 关闭候选框。切换窗口或移动光标会结束当前输入，
+此时 Esc 无法还原已经提交的段落。
+
+隐私与限制
+
+所有预测都在本机完成，不上传文稿，不读取剪贴板，不保存输入历史。
+上下文默认开启。若应用支持，Duet 可参考同一输入框光标前最多 2,048 个
+UTF-16 代码单元，范围限于当前段落和前四段。已经提交的段落不会被修改。
+按 Ctrl + Shift + F12 或在 F2 候选框中点击“上下文”即可关闭。
+关闭后仍可利用当前短语进行判断。仅保存开关状态。
+
+当应用标明密码、PIN 或隐私输入框时，Duet 会跳过这些区域。自定义控件
+有时无法提供这些信息。输入敏感内容或代码时请使用原来的键盘。自动更正
+可能出错，也可能误改人名或网络用语。
+
+适用于 Windows 10 1607 及以上版本和 Windows 11。安装包包含 x86、x64
+和 ARM64 组件。已在模拟编辑器中测试，仍需在真实 Windows 应用中验证。
+部分远程、沙盒或自定义编辑器可能不支持 Windows 文本服务。
+
+卸载或更新前，先切换到其他键盘并关闭正在输入的应用。在“设置 → 应用 →
+已安装的应用”里找到 Duet Input Method 并卸载。若文件仍在使用，请重启。

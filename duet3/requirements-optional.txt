@@ -1,0 +1,9 @@
+# The default HTML build needs only Python 3.12. These Python packages
+# support optional data generation, ORT comparison and browser tests.
+wordfreq==3.1.1
+pypinyin==0.56.0
+jieba==0.42.1
+numpy==2.3.5
+onnxruntime==1.24.4
+ziglang==0.14.1
+playwright>=1.50,<2

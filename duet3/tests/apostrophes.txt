@@ -1,0 +1,104 @@
+# Basic and combined English contractions
+dont|don't
+Dont|Don't
+DONT|DON'T
+Dont worry, I cant do it!|Don't worry, I can't do it!
+I dont know.|I don't know.
+I dont think he doesnt like you.|I don't think he doesn't like you.
+I wont go if you dont.|I won't go if you don't.
+It didnt work because it wasnt ready.|It didn't work because it wasn't ready.
+You shouldnt, couldnt and wouldnt.|You shouldn't, couldn't and wouldn't.
+I havent seen it and she hasnt either.|I haven't seen it and she hasn't either.
+we arent ready and they werent here|we aren't ready and they weren't here
+its been fun, hasnt it?|it's been fun, hasn't it?
+he isnt here|he isn't here
+thats ok, dont worry|that's ok, don't worry
+whats your name?|what's your name?
+heres the link|here's the link
+there's one here, theres another there|there's one here, there's another there
+im gonna catch u later|I'm gonna catch u later
+ive been to London|I've been to London
+Youre my best friend|You're my best friend
+youll see what youve missed|you'll see what you've missed
+weve made plans and theyre coming too|we've made plans and they're coming too
+I couldve gone with you|I could've gone with you
+He wouldntve known|He wouldn't've known
+we couldntve done it without you|we couldn't've done it without you
+yall should go|y'all should go
+at six oclock|at six o'clock
+# Words with multiple valid uses
+lets go|let's go
+Lets have lunch|Let's have lunch
+my teacher lets me go|my teacher lets me go
+she lets me know|she lets me know
+the feature lets you type|the feature lets you type
+its a nice day|it's a nice day
+its raining outside|it's raining outside
+Its not too late|It's not too late
+the dog wagged its tail|the dog wagged its tail
+the app has its own settings|the app has its own settings
+Its name is Duet|Its name is Duet
+its color looks nice|its color looks nice
+ill be there|I'll be there
+ill call you later|I'll call you later
+he was ill yesterday|he was ill yesterday
+I feel ill|I feel ill
+id like a coffee|I'd like a coffee
+show your id please|show your id please
+ID card|ID card
+IM and SMS|IM and SMS
+well be there at six|we'll be there at six
+well done|well done
+get well soon|get well soon
+well do you know her?|well do you know her?
+we were happy|we were happy
+where were you?|where were you?
+were going home|we're going home
+they were going home|they were going home
+what the hell is that|what the hell is that
+hell be here soon|he'll be here soon
+a shell script|a shell script
+shell come tomorrow|she'll come tomorrow
+we have a garden shed|we have a garden shed
+shed like a coffee|she'd like a coffee
+as was his wont|as was his wont
+# Punctuation, technical text and original apostrophes
+don't|don't
+I don’t think so|I don’t think so
+dont, dont... dont?!|don't, don't... don't?!
+I don't like wonton soup|I don't like wonton soup
+dontknow dont123 xDont dontCare dont_do_it|dontknow dont123 xDont dontCare dont_do_it
+dont-stop dont.com dont@example.com|dont-stop dont.com dont@example.com
+@dont #dont www.example.com/dont|@dont #dont www.example.com/dont
+https://example.net/dont?cant=1|https://example.net/dont?cant=1
+see /dont/cant and C:\dont\test.txt|see /dont/cant and C:\dont\test.txt
+I use `dont` in code but dont change the URL|I use `dont` in code but don't change the URL
+# Mixed Chinese and English
+I dont want to shuijiao|I don't want to 睡觉
+I dont want to eat shuijiao|I don't want to eat 水饺
+lets meet mingtian|let's meet 明天
+Dont worry, ill be there mingtian|Don't worry, I'll be there 明天
+nihao I dont know|你好 I don't know
+wo dont want to dayumaoqiu|我 don't want to 打羽毛球
+I dont know wodefajiao|I don't know 我的发胶
+dont忘记|don't忘记
+我dont知道|我don't知道
+# Grammatical cues for ambiguous words
+its cold outside|it's cold outside
+its cold weather policy|its cold weather policy
+its getting dark|it's getting dark
+its been a long time|it's been a long time
+its my turn|it's my turn
+its worth it|it's worth it
+its time for lunch|it's time for lunch
+its own place|its own place
+its best feature|its best feature
+its good points|its good points
+check its value|check its value
+open its settings|open its settings
+its raining heavily|it's raining heavily
+I think its important to listen|I think it's important to listen
+ill probably call tomorrow|I'll probably call tomorrow
+well see you soon|we'll see you soon
+ill search for it|I'll search for it
+its cold outside, the dog wagged its tail|it's cold outside, the dog wagged its tail

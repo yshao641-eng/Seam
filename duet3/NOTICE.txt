@@ -1,0 +1,40 @@
+Duet 3 • Offline Chinese and English typing editor
+
+The embedded Transformer is msime/pinyin-ime-keystroke-reranker-8M, revision
+ea91fcbc94ab8d801faab250ee02d78ed0de5b77. Its original ORT weights,
+model.json and vocabulary are distributed unchanged under Apache-2.0.
+https://huggingface.co/msime/pinyin-ime-keystroke-reranker-8M
+The WebAssembly inference engine in Duet uses separate activation quantization.
+Results can vary slightly from the standard ONNX Runtime implementation.
+
+The Pinyin lexicon is adapted from 万象词库, amzxyz and contributors, revision
+20836e9d4fad502e2804e0a6b91c1072312b2bdc, CC BY 4.0.
+https://github.com/amzxyz/rime-wanxiang-data
+https://creativecommons.org/licenses/by/4.0/
+Changes include filtering, removal of tones, combining word lists, frequency
+scaling, and packing as syllable-aligned binary records.
+
+The basic dictionary includes adapted English vocabulary and Chinese rankings
+from wordfreq 3.1.1 by Robyn Speer, with Pinyin generated using pypinyin 0.56.
+The adapted wordfreq data remains available under CC BY-SA 4.0.
+https://github.com/rspeer/wordfreq
+https://creativecommons.org/licenses/by-sa/4.0/
+
+The separate colloquial index in assets/slang.json is derived from the
+Crow Chinese Slang Dictionary v0.7 by Crow Tech Pte Ltd and contributors.
+https://github.com/Crow-Tech-Pte-Ltd/crow-chinese-slang-dictionary/tree/ef3f1632c6c5c836b70e0afaefe090e8dbfd92bb
+Only selected headwords and entry identifiers were retained. Pinyin readings
+and register weights were derived for this editor. This adaptation is offered
+under CC BY-SA 4.0. The original notices and data license are included below.
+
+Noun tags from Jieba 0.42.1 by Sun Junyi (MIT) are used in the Pinyin index.
+https://github.com/fxsjy/jieba
+
+The separate English word class index and logistic regression weights in
+assets/english.json were derived from the training annotations of Universal
+Dependencies English Web Treebank, release r2.16. The changes consist of
+counting grammatical forms, selecting word classes and fitting a classifier
+for subject/possessive contexts. This adaptation is offered under CC BY-SA 4.0.
+https://github.com/UniversalDependencies/UD_English-EWT/tree/r2.16
+https://creativecommons.org/licenses/by-sa/4.0/
+The Stanford copyright, contributors and data license are included below.

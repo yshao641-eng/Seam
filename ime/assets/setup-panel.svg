@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="164" height="314" viewBox="0 0 164 314">
+  <rect width="164" height="314" fill="#e4f0e6"/>
+  <circle cx="148" cy="-39" r="113" fill="#d8eada"/>
+  <circle cx="-27" cy="344" r="116" fill="#cee7d1"/>
+  <circle cx="132" cy="386" r="131" fill="#dafa90"/>
+  <g transform="translate(31 88) scale(2.3)">
+    <path fill="#19674e" d="M2 12Q2 3 11 3H22Q31 3 31 12V19Q31 28 22 28H12L3 35Z"/>
+    <path fill="#b6e66c" d="M14 24Q14 15 23 15H33Q42 15 42 24V41L33 36H23Q14 36 14 27Z"/>
+    <path fill="#174433" d="M14 24Q14 15 23 15H31V19Q31 28 22 28H14Z"/>
+  </g>
+  <g fill="#153e33" font-family="DejaVu Sans" font-size="26" font-weight="bold" letter-spacing="-1.2" text-anchor="middle"><text x="81" y="214">Duet</text></g>
+</svg>

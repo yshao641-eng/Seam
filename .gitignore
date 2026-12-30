@@ -1,0 +1,13 @@
+build/
+dist/
+scratch/
+__pycache__/
+*.pyc
+*.obj
+*.o
+*.dll
+*.exe
+*.pdb
+.env
+.env.*
+!*.example
