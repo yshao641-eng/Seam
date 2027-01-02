@@ -1,5 +1,5 @@
 #include "proof.hpp"
-namespace duet {
+namespace seam {
 namespace {
 bool letter(wchar_t c){return (c>=L'a'&&c<=L'z')||(c>=L'A'&&c<=L'Z');}
 bool number(wchar_t c){return c>=L'0'&&c<=L'9';}
@@ -221,7 +221,7 @@ wchar_t punctuation(wchar_t ch,bool chinese,bool ask){
 }
 }
 
-Polished polish(const Dictionary& dict,const Sentence& before,wstring_view raw,End action){
+Polished polish(const Dictionary& dict,const Sentence& before,wstring_view raw,End action,bool keepSpace){
     Polished result{{},before};
     auto &out=result.text;
     auto &s=result.after;
@@ -229,7 +229,8 @@ Polished polish(const Dictionary& dict,const Sentence& before,wstring_view raw,E
     bool chineseLast=han(s.edge);
     auto separate=[&](bool zh){
         bool asciiMark=contains(wstring_view(L",.!?:;"),s.edge);
-        if((gap||asciiMark)&&!contains(wstring_view(L"。，！？：；"),s.edge)&&
+        if(keepSpace&&gap&&s.edge!=L' ')out+=L' ';
+        else if((gap||asciiMark)&&!contains(wstring_view(L"。，！？：；"),s.edge)&&
             !(zh&&chineseLast)&&s.edge!=L' '&&!out.empty())out+=L' ';
         else if(out.empty()&&(gap||asciiMark)&&s.edge!=L' '&&!contains(wstring_view(L"。，！？：；"),s.edge))
             out+=L' ';
@@ -290,7 +291,10 @@ Polished polish(const Dictionary& dict,const Sentence& before,wstring_view raw,E
             bool hasContinuation=j<raw.size()||action!=End::Keep||s.edge!=0;
             bool common=dict.rank(word)>0||!dict.proof("w:"+word).empty()||word.find('\'')!=string::npos;
             for(size_t k=2;k<word.size();k++)if(word[k]==word[k-1]&&word[k]==word[k-2])common=false;
-            if(ordinary&&(pronounI||proper||(s.initial&&hasContinuation&&common&&
+            // A single letter before a closing bracket can be a list
+            // label, including (a) after a previously committed opener.
+            bool label=original.size()==1&&j<raw.size()&&(raw[j]==L')'||raw[j]==L']');
+            if(!label&&ordinary&&(pronounI||proper||(s.initial&&hasContinuation&&common&&
                !oneOf(word,"lol lmao btw omg tbh pls plz idk ikr haha hahaha www http https pm"))))original=title(original);
             separate(false);out+=widen(original);
             consumeEnglish(dict,s,word,next);
@@ -338,7 +342,7 @@ Polished polish(const Dictionary& dict,const Sentence& before,wstring_view raw,E
         if(action==End::DoubleSpace&&!out.empty()&&!contains(wstring_view(L"。？！"),out.back())){
             out+=L' ';s.edge=L' ';
         }
-    }else if(gap&&!contains(wstring_view(L"。，！？：；"),s.edge)){
+    }else if(gap&&(keepSpace||!contains(wstring_view(L"。，！？：；"),s.edge))){
         out+=L' ';s.edge=L' ';
     }
     return result;

@@ -1,5 +1,5 @@
 #include "elements.hpp"
-namespace duet::win {
+namespace seam::win {
 CandidateList::CandidateList(ListHost *h,ITfContext *ctx,const Choice& choice,UINT index)
     :host(h),values{choice.text},current(index) {
     if(ctx)ctx->GetDocumentMgr(doc.put());

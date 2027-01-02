@@ -159,9 +159,28 @@ The hotel looks great.¶|tadeweizhizenmeyang|它的位置怎么样
 -|taishuaile|太帅了
 -|woxiangquqitade difang|我想去其他的地方
 # An omitted Latin name should not leave a dangling copula before an age.
-我的名字是 hardy, |jinnianwoshiliusuile|今年我十六岁了
-我的名字是 Hardy，|jinnianwoshiersuile|今年我十二岁了
+我的名字是 morgan, |jinnianwoshiliusuile|今年我十六岁了
+我的名字是 Morgan，|jinnianwoshiersuile|今年我十二岁了
 我的名字是 Alice，|jinnianwoshijiusuile|今年我十九岁了
 我叫小明。¶|jinnianwoshiliusuile|今年我十六岁了
 我叫小明，|jinnianwoshiliusuile|今年我十六岁了
 -|tashiliusuihaishiqisui|他是六岁还是七岁
+# A greeting, a request, and contact information can share the last syllables.
+-|nihaoma|你好吗
+-|ninhaoma|您好吗
+-|nimenhaoma|你们好吗
+-|nizuijinhaoma|你最近好吗
+-|nizaiganma|你在干嘛
+-|shoujihaoma|手机号码
+-|dianhuahaoma|电话号码
+# Reassemble recently mentioned words without memorizing a permanent name.
+这学期我选了法语课。老师的名字叫水木。¶|shuimulaoshifayu|水木老师法语
+老师叫水木，教的是法语。¶|shuimulaoshifayu|水木老师法语
+今天跟小雨老师上课。¶|xiaoyulaoshi|小雨老师
+他提过小鱼老师。¶|xiaoyulaoshi|小鱼老师
+他提过小宇老师。¶|xiaoyulaoshi|小宇老师
+我们说的是水木老师。¶|shuimulaoshi|水木老师
+水木老师教法语。¶过了很久。¶后来我们研究水母的发育。¶|shuimulaoshifayu|水母老是发育
+水木老师的课。¶后来改为研究水母的发育。¶|shuimulaoshifayu|水母老是发育
+水木老师教法语。¶甲¶乙¶丙¶丁¶|shuimulaoshifayu|水母老是发育
+-|shuimu|水母

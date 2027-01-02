@@ -1,14 +1,14 @@
 # No final space or Enter. The settled inline text must be sufficient.
 dahaixianfanxiaochitang|大海掀翻小池塘
-dahai xianfan xiaochitang|大海掀翻小池塘
+⇄dahai xianfan xiaochitang|大海掀翻小池塘
 wo⏳xiangda⏳yumaoqiule|我想打羽毛球了
 jinnianwoshiliusuile|今年我十六岁了
 jinnianwozaofanchideshi egg zhongwuchudeshi|今年我早饭吃的是 egg 中午吃的是
 wodefajiao|我的发胶
 miantuanzaifajiao|面团在发酵
 aiyouwoqu|哎呦我去
-wo xiang da yu mao qiu le|我想打羽毛球了
-wo ai ni|我爱你
+⇄wo xiang da yu mao qiu le|我想打羽毛球了
+⇄wo ai ni|我爱你
 nihao, how are you?|你好, how are you?
 nihao,how are you?|你好, how are you?
 I dont want to eat shuijiao|I don't want to eat 水饺
@@ -21,7 +21,7 @@ teh⎋|teh
 wodefajiao⏳⎋|wodefajiao
 nihao⏳⤷|nihao
 wodefajiae⌫o|我的发胶
-nihao woaini|你好我爱你
+⇄nihao woaini|你好我爱你
 nihao␣woaini|你好 我爱你
 I love nihao and English|I love 你好 and English
 # Sentence punctuation and spacing
@@ -35,10 +35,10 @@ hey how are you.|Hey, how are you?
 yes i am happy⏎|Yes, I am happy.
 however i agree⏎|However, I agree.
 i like apples⏎|I like apples.
-my name is Hardy⏎|My name is Hardy.
+my name is Morgan⏎|My name is Morgan.
 does she like music⏎|Does she like music?
 can you help me⏎|Can you help me?
-i like cats  |I like cats. 
+i like cats  |I like cats.␠
 i like cats  they are cute.|I like cats. They are cute.
 i like 3.14 and 8:30|I like 3.14 and 8:30
 nihaoma⏎|你好吗？
@@ -46,10 +46,10 @@ nihaoma.|你好吗？
 nihao,wojintianhenkaixin.|你好，我今天很开心。
 nihao!woxiangdayumaoqiule.|你好！我想打羽毛球了。
 wojintianhenkaixin⏎|我今天很开心。
-wojintianhenkaixin  |我今天很开心。
-wojintianhenkaixin, nihaoma?|我今天很开心，你好吗？
+⇄wojintianhenkaixin  |我今天很开心。
+⇄wojintianhenkaixin, nihaoma?|我今天很开心，你好吗？
 wojintianhenkaixin.nihaoma?|我今天很开心。你好吗？
-wojintianhenkaixin. nihaoma?|我今天很开心。你好吗？
+⇄wojintianhenkaixin. nihaoma?|我今天很开心。你好吗？
 woxiangdayumaoqiule⏎|我想打羽毛球了。
 # Grammar and case
 i like to learn english and chinese|I like to learn English and Chinese
@@ -151,29 +151,29 @@ the things that are important|The things that are important
 i was here|I was here
 you are good at this|You are good at this
 he go to work every day.|He goes to work every day.
-wodemingzishi hardy,jinnianwoshiliusuile.|我的名字是 hardy，今年我十六岁了。
+wodemingzishi morgan,jinnianwoshiliusuile.|我的名字是 morgan，今年我十六岁了。
 jinnianwozaofanchideshi egg zhongwuchudeshi rice.|今年我早饭吃的是 egg 中午吃的是 rice。
 i dont wanna eat shuijiao.|I don't wanna eat 水饺.
-wo xiang chi egg,ni ne?|我想吃 egg，你呢？
+⇄wo xiang chi egg,ni ne?|我想吃 egg，你呢？
 i dont watn to eat shuijiao today.|I don't want to eat 水饺 today.
 # Both words are still in the live phrase when the next reading arrives.
 wozaixueyingyukouyu,liyu|我在学英语口语，俚语
 wozaixueyingyukouyu.liyu|我在学英语口语。俚语
 womendehuatishiwaijiao,liyu|我们的话题是外交，礼遇
 womendouzaidiaoyu,liyu|我们都在钓鱼，鲤鱼
-ta zai shuo fangyan,liyu|他在说方言，俚语
+⇄ta zai shuo fangyan,liyu|他在说方言，俚语
 we discussed english slang,liyu|We discussed English slang, 俚语
 we discussed diplomacy,liyu|We discussed diplomacy, 礼遇
 we talked about fishing,liyu|We talked about fishing, 鲤鱼
 we are studying local slang and dialects,liyu|We are studying local slang and dialects, 俚语
 wojintianhenkaixin,nine?|我今天很开心，你呢？
 we meet at nine|We meet at nine
-woqu chongqing|我去重庆
-wo yao qu chongqing|我要去重庆
-wodemingzishi hardy, jinnianwoshiliusuile|我的名字是 hardy，今年我十六岁了
-wodemingzishi Alice, jinnianwoshiersuile|我的名字是 Alice，今年我十二岁了
-wodemingzishi Hardy,jinnianwoshijiusuile|我的名字是 Hardy，今年我十九岁了
-wodemingzishi Hardy,jinnianwoshishiliusuile|我的名字是 Hardy，今年我是十六岁了
+⇄woqu chongqing|我去重庆
+⇄wo yao qu chongqing|我要去重庆
+⇄wodemingzishi morgan, jinnianwoshiliusuile|我的名字是 morgan，今年我十六岁了
+⇄wodemingzishi Alice, jinnianwoshiersuile|我的名字是 Alice，今年我十二岁了
+wodemingzishi Morgan,jinnianwoshijiusuile|我的名字是 Morgan，今年我十九岁了
+wodemingzishi Morgan,jinnianwoshishiliusuile|我的名字是 Morgan，今年我是十六岁了
 i think these is good.|I think these are good.
 i am happy but i am tired|I am happy, but I am tired
 i want to go home but i cant.|I want to go home, but I can't.
@@ -196,3 +196,137 @@ anyone have a minute⏎|Anyone have a minute?
 anybody know what time it is⏎|Anybody know what time it is?
 the pilot evacuates the plane.|The pilot evacuates the plane.
 i want to try the new restraunt.|I want to try the new restaurant.
+# The default keeps an explicit space after a Chinese word.
+nihao |你好␠
+nihao woaini|你好 我爱你
+nihaowoaini|你好我爱你
+nihao woaini |你好 我爱你␠
+nihao ⌫|你好
+nihao ⎋|nihao␠
+nihao  |你好␠␠
+nihao hello |你好 hello␠
+nihao. nihao|你好。 你好
+nihao⏳ woaini⏳ |你好 我爱你␠
+wo ai ni|我 爱 你
+wo xiang da yu mao qiu le|我 想 打 羽 毛 球 了
+dahai xianfan xiaochitang|大海 掀翻 小池塘
+wo yao qu chongqing|我 要 去 重庆
+woqu chongqing|我去 重庆
+woxiangdayumaoqiule egg|我想打羽毛球了 egg
+ta zai shuo fangyan,liyu|他 在 说 方言，俚语
+nihao 😸|你好 😸
+wojintianhenkaixin  |我今天很开心␠␠
+
+# Short particles should remain accessible even with an English dictionary.
+a|啊
+a |啊␠
+a!|啊！
+hao a!|好 啊！
+a⏳ ⏳good idea|A good idea
+a ⌫|啊
+a box|A box
+a fan|A fan
+a orange|An orange
+a b⌫|啊␠
+a b⌫book|A book
+a logician|A logician
+a typographer|A typographer
+a nihao|啊 你好
+(a) (b) (c)|(a) (b) (c)
+(a) apples|(a) apples
+(a) apples |(a) apples␠
+(a) one (b) two |(a) one (b) two␠
+[a] apple |[a] apple␠
+(A) (i)|(A) (i)
+[a]|[a]
+我很开心a)|我很开心啊)
+shade|shade
+I like the shade|I like the shade
+shuiguoshade|水果啥的
+le m⌫|了␠
+xian s⌫|西安␠
+a@a.com|a@a.com
+a.com|a.com
+a⎋|a
+A|A
+type a|Type a
+I need a|I need a
+le|了
+le |了␠
+le.|了。
+LE|了
+cooked le|Cooked 了
+nihao le|你好 了
+Bluetooth LE|Bluetooth LE
+Le Monde|Le Monde
+lets then try to use this to correct tis.|Let's then try to use this to correct this.
+lets just try this|Let's just try this
+she lets him go|She lets him go
+# Input controls and surrounding words.
+quzikuang|取字框
+qu zi kuang|取 字 框
+zhegequzikuang|这个取字框
+quzikuangyedabuchulai|取字框也打不出来
+quzikuangbutaihaoyong|取字框不太好用
+dakaiquzikuang|打开取字框
+quzi|曲子
+wozaitingquzi|我在听曲子
+xuanzikuang|选字框
+houxuancikuang|候选词框
+konggejian|空格键
+# Apostrophes constrain syllables inside a longer clause.
+xi'an|西安
+Xi'an|西安
+xi'anshi|西安市
+xian|西安
+xianshiwodeguxiang|西安是我的故乡
+xi'anshiwodeguxiang|西安是我的故乡
+Xi'anshiwodeguxiang|西安是我的故乡
+xian shi wo de gu xiang|西安 是 我 的 故 乡
+Xi'an shi wo de guxiang.|西安 是 我 的 故乡。
+xianshiwodejiaxiang|西安是我的家乡
+xianshiyizuochengshi|西安是一座城市
+wozhuzaixi'an|我住在西安
+wodeguxiangshixian|我的故乡是西安
+woquxi'anlvyou|我去西安旅游
+wo ai xi'an|我 爱 西安
+wo ai Xi'an|我 爱 西安
+wo ai chang'an|我 爱 长安
+xiandetianqi|西安的天气
+xianmeishi|西安美食
+xi'anbeizhan|西安北站
+yan'an|延安
+chang'an|长安
+tian'anmen|天安门
+xianshi|显示
+zhetiaoxian|这条线
+xianqu|先去
+xian qu|先 去
+xian sheng|先 生
+xian zai|现 在
+xianzaishijidian|现在是几点
+xiansheng|先生
+I live in Xi'an|I live in Xi'an
+Xi'an is my hometown|Xi'an is my hometown
+O'Brien|O'Brien
+# A clock is different from age, a score and a snack.
+erlinglinglingnianlingshilingfen|二零零零年零时零分
+erlingerwunianlingshilingfen|二零二五年零时零分
+lingshilingfenlingmiao|零时零分零秒
+lingshiwufen|零时五分
+ershidiansanshifen|二十点三十分
+nianlingshiduoshao|年龄是多少
+wushiwufen|五十五分
+woxiangchilingshi|我想吃零食
+quzikuanglidedangezi|取字框里的单个字
+quzikuangyoubug|取字框有 bug
+zhegequzikuangyoubug|这个取字框有 bug
+wodequzikuangchucuole|我的取字框出错了
+nimendequzikuangzenmeyong|你们的取字框怎么用
+zhegequzikuangbutaihaoyong|这个取字框不太好用
+zhegequzizhenhaoting|这个曲子真好听
+wodekonggejianhuaile|我的空格键坏了
+dnagranmeiwenti|当然没问题
+bugguowohenshaoyong|不过我很少用
+zhegeshurufayoubug|这个输入法有 bug
+wofaxianleyigebug|我发现了一个 bug

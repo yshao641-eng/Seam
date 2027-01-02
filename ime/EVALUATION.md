@@ -1,85 +1,107 @@
-# Duet 4.0 beta verification
+# Seam 4.1 beta 4 verification
 
-This is an unsigned Windows keyboard beta. The keyboard, its models and the test host run locally. The tests below exercise the shipped implementation and public samples. They do not establish compatibility with every Windows application or guarantee that a word will be corrected.
+This unsigned Windows keyboard was built and tested on Linux. The x64 Windows DLL was exercised through Windows interfaces in a simulated editor under Wine. Firefox and Word on a native Windows desktop still need direct verification.
 
-## Typing checks
+## Typing and editing
 
-| Group | Passing checks | What the check covers |
+| Group | Passed | Coverage |
 | --- | ---: | --- |
-| Language detection and decoding | 487 / 487 | English, mixed text, Pinyin, informal words, neighboring keys, apostrophes and literal input |
-| Context and alternatives | 164 / 164 | Earlier paragraphs, topic changes, homophones, mixed-language names, numeral and classifier boundaries |
-| Automatic writing | 189 / 189 | The text visible without choosing candidates, timing of corrections, optional literal spelling, capitalization, grammar, punctuation, URLs and email addresses |
+| Language detection and decoding | 487 / 487 | English, mixed text, Pinyin, colloquial vocabulary, neighboring keys, apostrophes and literal input |
+| Context and alternatives | 181 / 181 | Earlier paragraphs, topic changes, homophones, mixed-language names, numeral and classifier boundaries |
+| Automatic writing | 371 / 371 | Literal spaces, joined languages, short particles, cities, dates, grammar, punctuation and addresses |
+| Correction, recovery and search | 335 / 335 | English and Chinese alternatives, individual characters, dragged ranges, saved phrases, spelling edits, slow predictions and queries |
 
-These 840 regression checks include examples used to develop the keyboard. Some checks accept multiple reasonable readings. A passing check on this set does not measure accuracy on new conversations. The native safety tests also cover 20,000 generated decoder edit operations and 25,000 writer operations, context limits, cancellation and clearing. The quantized network is checked against five reference scores from the original model with a tolerance of 0.01 per token.
+These 1,374 targeted checks include examples used during development. Some accept multiple reasonable readings. Spaced and unspaced cases include references to English apps, ordinary nouns, product names followed by Chinese verbs and an English word that should stay intact. Separate tests exercise 20,000 generated decoder operations and 25,000 writer operations, context limits, cancellation and clearing. The quantized network is checked against five reference scores with a tolerance of 0.01 per token. The portable suite also passed under AddressSanitizer and UndefinedBehaviorSanitizer.
+
+The new checks cover isolated `a` → 啊, `le` and `LE` → 了, `quzikuang` → 取字框, `xi'an` → 西安 and `xianshiwodeguxiang` → 西安是我的故乡. Counterexamples include “I need a book”, “Bluetooth LE”, “I live in Xi'an”, 曲子, 这条线, 现在 and 显示. The clock examples include 二零零零年零时零分 as well as separate checks for 年龄, 零食 and a score in points. Technical nouns retain their ranking inside a longer sentence, as in 你们的取字框怎么用 and 这个取字框有 bug. The shorter spelling quzi still gives 曲子.
+
+For the same input, `shuimulaoshifayu`, the previous text “老师叫水木，教的是法语。” produced 水木老师法语. After switching topics to jellyfish development, it produced 水母老是发育. In three more documents, `xiaoyulaoshi` yielded 小雨老师, 小宇老师 and 小鱼老师 based on the name in the preceding sentence. The simulated editor produced the expected readings both when Space arrived immediately and when the model had time to finish. The old context preference is ignored. Ordinary fields automatically use up to 2,048 preceding UTF-16 units across the current and four previous paragraphs. Tests also cover private text and a host that refuses the read. These tests used no saved entry.
+
+An unfamiliar name can still need an edit. Without a previous mention or saved entry, `wozaixuefayuwojiaoshuimu` ended in 我叫水母. In a separate test, changing the last word to 水木 preserved the rest of the sentence and its final punctuation. Choosing Save for just that word would also affect `shuimu` on its own. Choose Save for the whole six-character phrase if you prefer to keep 水母 as the usual reading.
+
+The correction tests also cover a longer sentence containing the saved phrase and a longer dictionary entry that could hide a shorter word. For example, selecting text containing 教室里 still allows a change from 教室 to 教师 without losing 里.
+
+## Larger public samples
+
+These measurements use the beta 4 engine. They score a fixed collection of examples and do not predict an individual writer’s accuracy.
+
+The Pinyin test uses a fixed sample of lowercase, full-spelling clauses from the public metasequoiaime/chinese-ime-lm evaluation set. Each result is the first prediction. Scoring requires the entire clause to match the reference. A correct alternative can still count as a miss. The noisy set changes one internal key by swapping, repeating, omitting or substituting a neighboring letter. A short clause was omitted from the noisy set. These sets have been inspected during development.
+
+| Pinyin clauses | Without context | Context where supplied |
+| --- | ---: | ---: |
+| Original spelling | 862 / 1,150 | 875 / 1,150 |
+| One simulated error | 766 / 1,149 | 783 / 1,149 |
+
+Of the 560 original clauses with preceding text, context changed 20 misses to matches and 7 matches to misses. With a simulated error, it fixed 22 and lost 5. Earlier text can help rank readings such as 鲤鱼 and 俚语. Local phrasing and topic changes still matter. The regression tests include a transposed initial syllable and an extra key that can resemble English words.
+
+If a prediction takes too long, Seam compares a smaller set of readings using word frequency, grammar and meaning. We forced this path on the same samples. Without preceding text it matched 686 of 1,150 clean clauses and 392 of 1,149 clauses with one error. With preceding text where supplied, it matched 693 and 396 respectively. The forced test does not measure how often the fallback runs during normal typing.
+
+The same fast path passed 170 of the 181 context and alternatives checks. For example, after a paragraph about English dialects, `liyuyaozenmefanyi` now produces 俚语要怎么翻译 even if Space arrives early. Some homophones still need correction. In a reception example, it predicted 收到 instead of 受到 before 礼遇. The full model passed all 181 cases.
+
+To check for unwanted changes to English words, we also forced the fallback on 3,223 distinct lowercase words with at least seven letters. Eight changed. We then swapped the fourth and fifth letters of words at least eight letters long and omitted swaps of identical letters. The fallback changed 3 of those 2,170 misspelled inputs.
+
+The English checks use 3,728 sentences from the Universal Dependencies English Web Treebank. The language detector preserved 3,673 exactly and changed only case or apostrophes on the other 55. With the full writing pass enabled, 2,971 stayed identical, 644 changed in case, spaces or apostrophes, 47 changed in punctuation and 66 had other differences. The differences include both corrections and mistakes.
+
+On 1,212 synthetic English two-word examples, the clean final word survived 1,197 times. After an internal typing error, the expected last word was recovered in 944 cases, ignoring case. The breakdown was 249 / 307 neighboring letters, 254 / 290 transpositions, 240 / 289 extra letters and 201 / 326 missing letters.
 
 ## Windows integration
 
-The x64 COM DLL was loaded under Wine into an isolated editor implementing the TSF interfaces. It was tested with light and dark settings. The checks cover silent inline replacement, normal Enter and navigation, Space with an unfinished prediction, rejection of a stale edit after a focus switch, restricted input scopes, edits denied by the host, selection movement, paragraph bounds, user preference changes, F2 alternatives and COM lifetime. Both Duet-rendered and host-rendered candidate lists were exercised. The demo shows a fixed sequence of simulated keys and the text returned by that DLL, including six checked lines. The demo window is test software and is excluded from installation.
+The x64 Windows DLL test loads its COM factory, activates the TSF key event sink and uses a simulated text store. The store supplies selections, input scopes and edit locks. Test preferences are redirected to a temporary registry key. The test and recording use fixed strings. They never send keystrokes to another app. The simulated editor tests ran in English light, English dark and Chinese light modes.
 
-The separate live document probe exited with status 77 because the installed Wine TSF manager lacks ITfContextComposition. **Typing in native Windows applications has not been verified.** A real Windows app may draw its own composition indicators, intercept shortcuts, reject an edit, or withhold nearby text. The first real-device checks should include Notepad, a browser text area, a messaging app, focus changes, undo and a password field.
+- A real space remains in the text buffer after 你好 and between Chinese phrases. Backspace removes the gap, and two spaces after Chinese stay visible. The optional Join Pinyin preference can be changed in the panel or by keyboard.
+- A quick tap of left or right Shift confirmed the current text and closed its hint. It added no space or newline and preserved an earlier Space, including one still waiting for a prediction. Uppercase letters, long holds, repeats, Shift + Space, loss of focus and a switch to a password field were checked separately. Short and long hints both measured 226 × 34 pixels at 100% scaling. After a 2.8-second pause the hint was gone. A layout change kept it hidden. The next letter brought it back, and Shift confirmed the new reading.
+- Typing `shade` retained the English word. Tapping Ctrl, then pressing ↓ and Space produced 啥的. The same alternative worked after a space and when revisiting the selected word “Shade” in an existing sentence.
+- Tapping either Ctrl key opened review. The simulated editor received both the press and release. The tests covered long holds, repeats, modifier combinations, focus changes, changed selections, protected fields and a quick tap just after Space. Ctrl+C, Ctrl+V, Ctrl+X, Ctrl+A, Ctrl+Z, Ctrl+Y, Ctrl+arrows, Ctrl+period and F2 passed through. The right and left arrows selected the first and last words in the panel. A second Ctrl tap applied explicit changes. Esc discarded them.
+- Word editing was exercised both on a live phrase after Space and on a selection in a sentence. The draft changed 水母老是发育 to 水木老师法语 using Space three times, retaining punctuation and spaces. Esc discarded a draft. After Save and Apply, the full spelling recalled the corrected phrase while shuimu alone still produced 水母. Tests also covered forgetting, revising an unsaved draft and a host that renders its own choices.
+- The tests selected a single character in the middle of a phrase and dragged over adjacent characters in either direction. In 二零零零年龄是零分, choosing 零时 for 龄是 and tapping Shift produced 二零零零年零时零分. The outer characters stayed in place. Dragging across 老是发育 in 水木老是发育 also offered 老师法语 as one replacement. Replacing 线 with 西安 also worked. The spelling editor hides Convert until the keys change. Its Back action leaves the draft intact.
+- URL, search and incremental search fields accept Pinyin after selection of an existing address. The test verifies zero prior-text and selection reads, immediate Enter forwarding, literal address recovery after a preview, Backspace within a path, a query ending with a question mark and a private flag combined with each scope.
+- If an editor delays a write lock, opening and closing the correction panel reuses the pending request. A separate test drops the request and confirms a retry can still update the text. A late request after focus moves is rejected.
+- Other checks cover rapid input, a long unrecognized fragment, spelling hints, reading a short selection, changing two characters inside a phrase, saving and forgetting a name, editing keys, host-rendered alternatives, rejected edits and loss of focus. Protected, disabled and read-only fields are exercised separately.
 
-The x86, x64 and ARM64 DLLs have the expected PE architecture, four COM exports, icon and version resources, ASLR and non-executable data support. The builds use the same checked model file. Their import lists contain only Windows OS and runtime components.
+All simulated editor checks also passed in a second x64 test DLL with about 500 ms of delay to predictions for runs with at least four letters. The delay is confined to that testing build.
 
-The installer ran in an isolated x64 guest under Wine with 32-bit support. Both x86 and x64 probes activated the installed COM service and found its language profile. We compared the installed libraries, model and documentation with the release files, checked that a duplicate installation was blocked and then uninstalled. The service registrations, installed files and context preference were removed. An unrelated file and an unrelated preference survived. Wine implements only part of TSF, so these tests cannot confirm that the keyboard appears in the native Windows switcher.
+The demonstration uses the x64 release library with a simulated host and screen capture active. The host measures dispatch time including queued edits. Background predictions can finish later. Native Windows responsiveness may differ.
 
-The portable suite also passed under AddressSanitizer and UndefinedBehaviorSanitizer on Linux. In separate CPU emulation runs, the 32-bit x86 and ARM64 Linux builds each passed 12 context and 15 writing checks. An offline rebuild from the source archive reproduced the x64 Windows DLL, data file and generated header byte for byte.
+Seam prepares the entire popup before displaying it, with a GDI fallback. The virtual display still captured a black rectangle for two frames during the name correction in the full-length recording. Those two frames and the blank screen after the test closed were removed from the video. Check popup transitions and font scaling on a physical Windows desktop.
 
-## Responsiveness in the test editor
+Firefox can report its address bar as an IS_URL field. The old exclusion for that scope also blocked ordinary searches. This version accepts the current query and defers to the host for protected scopes. Other browsers and custom controls may expose different scopes. The tests model the interface contract. They cannot verify the behavior of a particular Firefox build.
 
-In one timed run of the six demo lines under Wine, the first key took 237 ms including startup. The next 140 letters had a median handling time of 1.0 ms and a 95th percentile of 19.3 ms. The 12 spaces and punctuation marks took a median of 2.6 ms and a maximum of 117.5 ms, including any wait for a deferred Space. These figures exclude redraws, Enter and the separate 135 ms pause before an inline prediction starts. They describe this particular test host. Actual response time will depend on the computer and application.
+The live Windows Text Services Framework probe opened a document under Wine. It found the insertion interface but could not get ITfContextComposition. It reported code 77 and skipped the live composition check. The simulated editor passed, including rapid input immediately after Space.
 
-## English writing on public samples
+## Installer
 
-We replayed 3,728 sentences from [Universal Dependencies English Web Treebank r2.16](https://github.com/UniversalDependencies/UD_English-EWT/tree/r2.16). These are the 1,727 remaining sentences of the shuffled test split after setting aside 350 and all 2,001 development sentences. Only the training split supplied the new word, grammar and punctuation counts. Changes in the evaluation sentences have been inspected while improving the keyboard.
+A second build from an extracted source archive passed the portable tests and reproduced all three Windows DLLs, the dictionary and model data, metadata, guide and notices byte for byte.
 
-| Visible result | Sentences |
-| --- | ---: |
-| No change | 2,962 |
-| Only case, spaces or straight apostrophes changed | 653 |
-| Other punctuation changes without changing the letters or digits | 47 |
-| Other changes, including spelling and agreement edits | 66 |
+The unsigned installer contains x86, x64 and ARM64 libraries. All three matched the build byte for byte after extraction, as did the dictionary and model data, metadata, notices and guide. Each DLL passed checks for the target architecture, the four COM exports, system library imports, ASLR and non-executable data protection.
 
-These are counts of differences. The source contains informal writing, errors, names and punctuation conventions. Some edits are corrections and others may be unwanted. The test does not assign a grammar accuracy score. In particular, homophones, proper nouns, idioms, code, sentence fragments and unusual punctuation remain ambiguous.
+In a disposable offline virtual machine running x64 Wine with 32-bit support, the installer placed the expected files under Program Files. The 32-bit and 64-bit COM activation and language profile checks passed. A second installation was blocked. Uninstalling removed the test profile entries, files, preferences and saved name while preserving an unrelated file and registry value. This exercise covered silent installation and removal. Native Windows security prompts and installation on an ARM64 device still need testing.
 
-A second check selects a lowercase word of 5–14 letters from each eligible test sentence and keeps one preceding English word as context. One interior typo is simulated with seed 48071. The last output word is compared with the original word, ignoring case. A changed ending or a corrected error already in the source can count as a mismatch. The count of clean words retained is a parallel check on the original two-word samples.
+The optional diagnostic tool ran against the installed copy. It returned 0 for registration, 0 for the simulated editor and 77 for live composition because Wine lacked the interface above.
 
-| Simulated error | Last word restored | Clean word retained |
-| --- | ---: | ---: |
-| Extra repeated key | 240 / 289 | 285 / 289 |
-| Omitted key | 203 / 326 | 323 / 326 |
-| Adjacent keyboard key | 249 / 307 | 303 / 307 |
-| Transposed pair | 254 / 290 | 286 / 290 |
-| All | 946 / 1,212 | 1,197 / 1,212 |
+After installation, you can extract the separate `Seam-Windows-Check.zip` and run `Check Seam.cmd` as a regular user. It tests registration, the simulated editor and live composition. It does not operate Firefox, Word or another writing app.
 
-For example, the service can distinguish a weak Pinyin guess from a probable English misspelling. It can still leave a typo untouched when the mistyped string is itself an ordinary word.
+## Real Windows checks still needed
 
-## Pinyin with and without earlier text
+1. In a blank Notepad document, select Seam and type nihao, Space, woaini. Check for 你好 我爱你. Delete a trailing space, type without spaces and switch fields. Type xi'anshiwodeguxiang and tap Shift. Expect 西安是我的故乡 with the hint closed. Then type shade in a blank field and use Ctrl, ↓, Space in sequence for 啥的.
+2. In a normal Firefox window use Ctrl + L to select an existing address. Type nihao, pause, then type .com. Confirm the preview changes from 你好 to nihao.com. Press Esc to leave the field. Check a fresh search, a web form and a field marked private separately. There is no need to submit a real search.
+3. In Word, select a short word and tap Ctrl. Change a character and tap Ctrl again to apply it. Check that the surrounding formatting, selection, Undo and focus behave as expected. Repeat with rapid typing, arrow keys and app shortcuts. Select 二零零零年龄是零分, tap Ctrl, drag across 龄是, press Space on 零时, then tap Shift.
+4. If you need your saved phrases, follow the backup steps in the guide first. Switch keyboards, close writing apps and check uninstall, reboot and reinstall on each Windows architecture in use.
 
-The source was [Chinese-IME-LM, sentences-ctx-v1](https://github.com/metasequoiaime/chinese-ime-lm/tree/b51c40196a962b1242addc0744b23ff945e75e93/eval/sentences-ctx-v1). This benchmark uses full lowercase alphabetic Pinyin clauses from KdConv, CrossWOZ and RiSAWOZ with at most 96 letters. The longest sampled input is 56 letters. We used shuffle seed 2026 and reserved 300 clauses for development. The noisy sample uses seed 8172 and rotates through neighboring keys, a transposition, a missing key and an extra repeated key. One short clause is excluded.
+## Known limits
 
-These scores compare the top Chinese reading with a single reference for the whole clause, before the separate writing and punctuation pass. A different plausible reading is counted as a miss. Only 560 clauses have usable prior text. The other clauses contribute the same result to both columns.
+Ambiguous English words, unfamiliar slang and names can still be misread. A long run with an unknown fragment or several errors may stay in Latin letters. Space can resolve a live word. To revisit committed letters, select the word and tap Ctrl. An editor may intercept modifier events or decline to supply a selection. The live spelling also has an Edit button. Large selections, multiple lines, protected fields and existing addresses are excluded from selection review. Saved entries can take priority over other words with the same reading. A hint displays the tail of long input. Review may be limited by how the host handles Ctrl and Shift. The optional panel provides up to eight alternative Chinese readings for eligible Latin spellings. Some words have none.
 
-| Sample | No prior text | Prior text supplied when available |
-| --- | ---: | ---: |
-| All clean clauses | 862 / 1,150 | 875 / 1,150 |
-| Clean clauses with prior text | 430 / 560 | 443 / 560 |
-| All clauses with one typo | 767 / 1,149 | 784 / 1,149 |
-| Clauses with one typo and prior text | 386 / 560 | 403 / 560 |
-
-Earlier text improved 20 clean readings and worsened 7. It improved 22 readings with a simulated typo and worsened 5. A strong recent topic can still lead to a wrong choice. The sample contains no English segments. These public samples have been examined during development and could overlap with upstream training data. These comparisons help diagnose changes. Personal writing may produce different results.
-
-## Reproduce the checks
-
-The source archive includes the data and fixtures for ordinary builds and all 840 regression checks. See ime/README.md for the toolchain, Windows test commands and data licenses. Run these at the archive root.
+## Reproduce
 
     python3 ime/test.py
-    python3 ime/test.py --sanitize
+    python3 ime/test.py --sanitize --jobs 2
     python3 ime/build.py --tests
 
-The larger comparison is optional. Its first command downloads only the pinned public evaluation data and checks the hashes. The remaining commands work offline.
+The Windows validation section of `ime/README.md` in the source archive describes the test programs. The optional larger evaluation uses public data downloaded separately from the normal offline build.
 
-    python3 duet3/tools/inputs.py evaluation --directory vendor
-    python3 duet3/tests/sample.py vendor bench
-    python3 duet3/tests/noise.py bench
+    python3 resources/tools/inputs.py evaluation --directory vendor
+    python3 resources/tests/sample.py vendor bench
+    python3 resources/tests/noise.py bench
     python3 ime/tools/evaluate.py bench
+    python3 ime/tools/evaluate.py bench --fallback
     python3 ime/tools/writing_eval.py bench

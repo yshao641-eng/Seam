@@ -37,7 +37,7 @@ its raining outside|it's raining outside
 Its not too late|It's not too late
 the dog wagged its tail|the dog wagged its tail
 the app has its own settings|the app has its own settings
-Its name is Duet|Its name is Duet
+Its name is Seam|Its name is Seam
 its color looks nice|its color looks nice
 ill be there|I'll be there
 ill call you later|I'll call you later

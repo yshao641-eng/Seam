@@ -1,29 +1,37 @@
-Duet   •   English + 拼音   •   Windows 4.0 beta
+Seam   •   English + 拼音   •   4.1 beta 4 for Windows
 
 START TYPING
 
 1. Open Settings → Time & language → Language & region. Add Chinese
    (Simplified, China) with Basic typing if it is missing. You can keep
    your current display language.
-2. Run Duet-IME-Setup.exe. Windows asks for administrator approval to
+2. If Seam is already installed, see UNINSTALL OR UPDATE below first.
+   Run Seam-Setup.exe. Windows asks for administrator approval to
    register the text service. This beta is unsigned. Only install a copy
    you trust. Setup keeps your current default keyboard.
-3. Reopen your writing app. Press Windows + Space once to select
-   Duet · English + 拼音. You can leave it selected while switching
+3. Reopen your writing app or browser. Press Windows + Space to select
+   Seam · English + 拼音. You can leave it selected while switching
    between English and lowercase Pinyin in the same sentence.
 
-If Duet is missing, go to the language options for Chinese (Simplified,
-China), open Keyboards → Add a keyboard and choose Duet. If another
+If Seam is missing, go to the language options for Chinese (Simplified,
+China), open Keyboards → Add a keyboard and choose Seam. If another
 account approved setup, do this for your own Windows user. Sign out and
 back in if the list has not refreshed. Windows 10 calls the first settings
 page Language.
 
 TRY THIS IN A BLANK NOTEPAD DOCUMENT
 
-Simply type. Keep going or pause for a moment. Duet puts its best reading
+Simply type. Keep going or pause for a moment. Seam puts its best reading
 directly into your writing. No confirmation or candidate selection is
 needed. It can revise a few recent words while the phrase is still active.
 
+    nihao woaini                        你好 我爱你
+    nihaowoaini                         你好我爱你
+    a / le / quzikuang                  啊 / 了 / 取字框
+    xi'an / xianshiwodeguxiang          西安 / 西安是我的故乡
+    a good idea                         A good idea
+    I live in Xi'an                     I live in Xi'an
+    wojintianyoumeeting                 我今天有 meeting
     dahaixianfanxiaochitang             大海掀翻小池塘
     jinnianwoshiliusuile                今年我十六岁了
     woxiangdayumaoqiule                 我想打羽毛球了
@@ -35,29 +43,106 @@ needed. It can revise a few recent words while the phrase is still active.
     hello,how are you?                  Hello, how are you?
     nihao,wojintianhenkaixin.           你好，我今天很开心。
 
-Use Space between English words and whenever you want to split a long
-Pinyin phrase. Duet manages spaces between the two languages. It can fix
-common spelling and agreement mistakes, insert some commas, and choose
-Chinese or English punctuation. Enter finishes a clear statement or
+Tap Shift by itself to accept the current entry and close the hint.
+This adds no space or newline. Hold Shift with a letter to type a capital.
+The hint stays the same width, showing the end of long spellings. It also
+hides after a short pause. Tap Ctrl to see the complete spelling.
+
+Space leaves a real gap after Chinese. Backspace removes it. You can
+switch languages without pressing Space. If you prefer to separate Pinyin
+syllables with the space bar and join the result, press Ctrl + Shift + F10
+while composing in an editor. The correction panel shows the current setting.
+Click Keep spaces or Join Pinyin to switch. Shift + Space always adds a gap.
+
+Seam can fix common spelling and agreement mistakes, insert some commas,
+and choose Chinese or English punctuation. Enter finishes a clear statement or
 question with punctuation when appropriate and reaches the application
 on the same keypress. In a chat, that may send the message immediately.
 In an editor, it normally starts a new line.
 
-WHEN YOU WANT CONTROL
+FIX ONE WORD OR NAME
+
+Tap either Ctrl key once, or click Edit on the spelling hint. For a tap,
+press and release Ctrl on its own within 450 ms. Holding Ctrl down or
+using it with another key, like Ctrl + C, does not trigger a correction.
+
+Already typed more? Select the mistaken word or phrase and tap Ctrl.
+Seam estimates the reading for a selection. Only live input has the
+original keystrokes.
+
+    Both languages  Type shade for the English word. For 啥的, tap Ctrl,
+                    then press ↓ and Space. This works on selected text too.
+    Fix a phrase    If shuimulaoshifayu gives you 水母老是发育, click
+                    水母 in the top row, then 水木 in the choices below.
+                    Seam moves to 老是. Pick 老师, then 法语 for 发育.
+                    Check 水木老师法语. Tap Ctrl to apply or Esc to cancel.
+    Use it again    To reuse the exact phrase, click Save by 水木老师法语
+                    after your last edit and before the second Ctrl tap.
+                    Seam can remember two to six Chinese characters.
+                    To remove an entry, type it on its own. Tap Ctrl,
+                    click Saved so it says Forget, then tap Ctrl again.
+    Fix a name      Choose By character if words are grouped together.
+                    Click a character, then its replacement. For example,
+                    change 清风 to 青峰 by picking 青 and then 峰. Use the
+                    page arrows for more characters. Check the draft
+                    and click Apply. The rest of the sentence stays put.
+    Fix the middle  Click a single character. Inside a grouped word, click
+                    the word once and then click the character. Drag across
+                    two to twelve Chinese characters to change them together.
+                    In 二零零零年龄是零分, drag across 龄是. Press Space on
+                    零时, then tap Ctrl. Only those two characters change.
+                    A selection can include more than one word. Try dragging
+                    across 老是发育 in 水木老是发育, then press Space on
+                    老师法语 and tap Shift to apply.
+    Fix a typo      Click Edit keys or press F3. If you selected a word,
+                    character or range, only its spelling opens. Convert
+                    appears after a change. Enter converts the edit or takes
+                    you back if nothing changed. As typed keeps the original
+                    letters. In the editor, Shift + Enter inserts your edits
+                    as letters and preserves the surrounding text.
+    Stuck in Latin  Press Esc to leave a protected token. To retry old
+                    letters, select them, tap Ctrl and click Convert.
+                    Use Edit keys to fix a missing letter first if needed.
+
+Keyboard only
+
+    1. Tap Ctrl to open the panel. No function key is needed.
+    2. Press → to select the first word or ← for the last. Use the arrows
+       again to move between words or individual characters.
+    3. Space or Enter picks the highlighted option. Press ↓, ↑ or Tab
+       to browse. Home selects the current text. Space also picks the
+       option under the mouse pointer. Let go of Space before picking again.
+       A whole reading applies immediately. Word and character changes
+       stay in a draft so you can fix more than one part.
+    4. Tap Ctrl again to apply a draft, or press Esc to discard it.
+       A tap with no changes closes the panel. You can also click Apply.
+
+Try it on 水母老是发育. Tap Ctrl, press → and press Space three times.
+Tap Ctrl again to apply 水木老师法语. No simultaneous keys are needed.
+Outside the panel the arrow keys and Tab keep their usual behavior.
+Some apps handle Ctrl themselves. If nothing opens, click Edit beside
+the live spelling. Some editors also draw their own alternatives.
+
+SHORTCUTS WHILE TYPING
 
     Esc             Restore the spelling of the current or last live entry.
     Shift + Enter   Keep the original spelling while composing.
     Shift + Space   Force an actual space.
     Backspace       Edit the current spelling or delete a character.
-    F2              Open alternatives for the word being typed, if needed.
-    Ctrl + Shift + F12   Turn document context on or off while typing.
+    Tap Shift       Confirm the current text and close the hint.
+    Tap Ctrl        Review a word or selection. Tap again to apply edits.
+    Ctrl + Shift + F10   Switch between Keep spaces and Join Pinyin.
+    Ctrl + Shift + F11   Show or hide the spelling hint.
     Windows + Space      Return to your regular keyboard at any time.
 
-With alternatives open, press ↑, ↓ or Tab to move, then Enter to choose.
-You can also click an option. F2 or Esc closes this list. With it closed,
-arrows and Tab work normally. An app may provide its own candidate display.
-Clicking elsewhere or leaving the app ends the current correction. Esc
-cannot restore a phrase that has already been committed.
+BROWSER SEARCHES
+
+In a regular Firefox window, select Seam, press Ctrl + L and type nihao.
+Pause to see 你好. Type .com after it and the address returns to nihao.com.
+Enter goes straight to the browser. In fields marked as URL or search,
+Seam works on the new token only. It skips grammar, automatic sentence
+endings and reading existing addresses or selected text. Private fields
+stay excluded. A browser can also supply its own suggestions.
 
 SAME SPELLING, DIFFERENT PARAGRAPHS
 
@@ -71,21 +156,22 @@ The same four letters can produce a different word as the topic changes.
 
 PRIVACY AND LIMITS
 
-Duet runs locally. No account, internet connection, clipboard access or
-saved typing history is required. When Context is on, the keyboard can read
+Seam runs locally. No account, internet connection, clipboard access or
+saved typing history is required. In ordinary fields it automatically uses
 up to 2,048 UTF-16 units before the caret in the same text field. It can
-consider the current paragraph and up to four earlier paragraphs. Duet
-uses that text to guide new input and leaves committed paragraphs alone.
+consider the current paragraph and up to four earlier paragraphs. Seam
+uses that text to guide new input. Review of an explicit selection can read
+up to 96 UTF-16 units on one line. Only the selected range is replaced.
 
-Context starts on. Use Ctrl + Shift + F12 while typing or open F2 and click
-Context to change it. With Context off, Duet stops requesting prior text.
-The live phrase can still guide the next word. Only the on/off preference
-is saved. Some applications can block contextual reads or preference changes.
+URL and search fields use only the live query. The spelling hint and spacing
+settings and up to 128 saved entries live in your Windows user registry.
+Words and their Pinyin spellings are plain text. They can take priority
+over other readings. Some apps restrict selection, context or saving.
 
-Duet skips password, PIN and private fields when the application identifies
+Seam skips password, PIN and private fields when the application identifies
 them. Some custom controls do not expose this information. Use your regular
 keyboard for sensitive information, source code and unsupported applications.
-Duet recognizes common URLs and email addresses, but cannot identify every
+Seam recognizes common URLs and email addresses, but cannot identify every
 structured field or name. It can miss a typo or change a word you intended.
 
 This beta targets Windows 10 version 1607 and newer, including Windows 11.
@@ -96,32 +182,49 @@ may not support Text Services Framework or may show their own composition UI.
 
 UNINSTALL OR UPDATE
 
+If you have saved words you want to keep, back them up before uninstalling.
+In Windows Registry Editor, find this key under your own account.
+
+    HKEY_CURRENT_USER\Software\Seam\InputMethod\Names
+
+If present, right-click Names and choose Export. Keep the file private.
+After installation use File → Import with your own unchanged backup.
+
 Switch keyboards with Windows + Space and close writing apps. In Settings →
-Apps → Installed apps, select Duet Input Method and Uninstall. On Windows 10
-use Apps & features. Restart if files were in use. Remove an older version
-before installing the next one.
+Apps → Installed apps, select Seam Input Method and Uninstall. On Windows 10
+use Apps & features. Restart Windows before installing a new build.
+Uninstalling clears Seam preferences and saved entries for the account
+running the uninstaller. Other Windows accounts keep their own settings.
 
 ──────────────────────────────────────────────────────────────
 
-Duet   •   中英文混输   •   Windows 4.0 测试版
+Seam   •   中英文混输   •   Windows 版 4.1 beta 4
 
 开始使用
 
 1. 打开“设置 → 时间和语言 → 语言和区域”，添加“中文（简体，中国）”
    并安装“基本键入”。无需更改 Windows 显示语言。
-2. 运行 Duet-IME-Setup.exe。注册输入服务需要管理员权限。此测试版未签名，
+2. 已安装旧版 Seam 的用户，请先阅读文末的卸载说明，卸载并重启电脑。
+   运行 Seam-Setup.exe。注册输入服务需要管理员权限。此测试版未签名，
    请仅安装来自可信来源的文件。安装程序会保留你原来的默认键盘。
-3. 重新打开记事本，按 Windows + 空格，选择“Duet · English + 拼音”。
+3. 重新打开记事本或浏览器，按 Windows + 空格，选择“Seam · English + 拼音”。
    之后直接输入小写拼音和英文即可，不用来回切换，也不用逐字选词。
 
-如果列表里没有 Duet，可在简体中文的语言选项里打开“键盘 → 添加键盘”。
+如果列表里没有 Seam，可在简体中文的语言选项里打开“键盘 → 添加键盘”。
 如果安装时用了其他管理员账号，请在自己的账号里添加。必要时注销再登录。
 
 直接打字
 
-继续输入或稍作停顿，Duet 会直接显示当前最合适的文字。它会根据后文调整
+继续输入或稍作停顿，Seam 会直接显示当前最合适的文字。它会根据后文调整
 正在输入的短语，自动处理部分拼写、语法、中英文间距和标点问题。
 
+    nihao woaini                     你好 我爱你
+    nihaowoaini                      你好我爱你
+    a / le / quzikuang               啊 / 了 / 取字框
+    xi'an / xianshiwodeguxiang       西安 / 西安是我的故乡
+    a good idea                      A good idea
+    I live in Xi'an                  I live in Xi'an
+    wojintianyoumeeting              我今天有 meeting
     dahaixianfanxiaochitang          大海掀翻小池塘
     woxiangdayumaoqiule              我想打羽毛球了
     she dont like it                 She doesn't like it
@@ -131,32 +234,89 @@ Duet   •   中英文混输   •   Windows 4.0 测试版
 可以试出“俚语”。换一个文档，先输入“今天早上去鱼塘钓鱼。”，
 再换行输入 liyu，结果应为“鲤鱼”。
 
-空格可分隔英文单词或拼音。回车会在合适时补上句末标点，并直接执行
+单独轻按左侧或右侧 Shift，确认当前文字并收起提示，不加空格、不换行。
+按住 Shift 打大写字母或使用组合键时，不会触发确认。提示框宽度固定，
+长拼写只显示末尾的字母，稍后自动收起。轻按 Ctrl 可以查看完整拼写。
+
+中文后按空格会保留一个空格，按退格键可以删掉。中英文连着打也可以。
+习惯用空格分隔拼音音节时，打字过程中按 Ctrl + Shift + F10 切换为
+“拼音连写”。也可以轻按 Ctrl，点击顶部的“保留空格”或“拼音连写”切换。
+回车会在合适时补上句末标点，并直接执行
 原应用的换行或发送操作。在聊天窗口中，按一次回车就可能发送消息。
 
-需要调整时
+修改词语和人名
+
+轻按一下左侧或右侧的 Ctrl，或点击光标附近的“修改”。单独按下 Ctrl，
+在 450 毫秒内松开即可。长按或使用 Ctrl + C 等组合键时不会打开修改面板。
+
+已经输入别的内容时，选中要改的词或短语，再轻按 Ctrl。
+选中文字时显示的是推测的读音。
+
+    中英同拼   输入 shade 可以保留英文。要写“啥的”，依次轻按 Ctrl、↓、
+               空格。已经写完的词也可以先选中，再轻按 Ctrl。
+    按词修改   如果输入 shuimulaoshifayu 得到“水母老是发育”，点击上排的
+               “水母”，在下排选“水木”。光标会移到“老是”，选“老师”，
+               再把“发育”改成“法语”。确认“水木老师法语”后再轻按 Ctrl。
+               按 Esc 可以放弃本次修改。
+    记住短语   想下次直接打出这句话，就在最后一次修改后、应用前，
+               点“记住 水木老师法语”。支持记住 2 至 6 个汉字。要删除词条，
+               单独输入这个词，轻按 Ctrl，把记忆按钮切换到“忘记”，再点“应用”。
+    改人名     如果上排按词分组，先点“按单字”。例如要把“清风”改成
+               “青峰”，点击“清”选“青”，再选“峰”。
+               用左右翻页按钮查看更多同音字。确认后点击“应用”。
+    改中间     直接点单字。词里的字可以先点词，再点其中一个字。
+               也可以按住鼠标拖选连续的 2 到 12 个汉字。例如在
+               “二零零零年龄是零分”里拖选“龄是”，按空格选“零时”，
+               再轻按 Ctrl。两边的文字保持原样。
+               也可以一次改两个词。在“水木老是发育”里拖选“老是发育”，
+               按空格选“老师法语”，轻按 Shift 写回原文。
+    改拼写     点“改拼写”或按 F3。选了字、词或一段文字时，只修改这
+               部分的拼写。改动后才显示“转换”。没改动时按回车返回。
+               想用原来的字母，点“原文”。在拼写框里按 Shift + 回车
+               可直接写入刚改过的字母，保留两边的文字。
+    只出字母   按 Esc 退出原样输入。选中之前没转换的字母，轻按 Ctrl 后
+               点击“再转换”。漏打字母时可先改拼写。
+
+快捷键
 
     Esc             恢复正在输入或刚刚自动更正的拼写。
     Shift + 回车    保留正在输入的原文。
     Shift + 空格    强制插入空格。
     退格键          编辑当前拼写或删除一个字符。
-    F2              需要时查看其他写法。平时不显示候选框。
-    Ctrl + Shift + F12    打字时开关上下文功能。
+    轻按 Shift      确认当前文字，收起提示。
+    轻按 Ctrl       修改当前输入或选中的短词。修改后再轻按一次即可应用。
+    Ctrl + Shift + F10    切换“保留空格”和“拼音连写”。
+    Ctrl + Shift + F11    显示或隐藏拼写提示。
     Windows + 空格        切回原来的键盘。
 
-仅在候选框打开时，↑、↓ 或 Tab 用于移动，回车或单击可选定。
-按 F2 或 Esc 关闭候选框。切换窗口或移动光标会结束当前输入，
-此时 Esc 无法还原已经提交的段落。
+打开面板后，在词语行按 → 选第一个词，按 ← 选最后一个词。
+用 ← 或 → 切换字词。用 ↑、↓ 或 Tab 浏览候选项，Home 回到原字词。
+空格或回车选中高亮项。也可以把鼠标移到候选项上，按空格选中。
+改整句会立即写入，逐字改或逐词改时先在框里预览。轻按 Ctrl 应用，
+按 Esc 取消。没改动时轻按 Ctrl 就会关闭面板。
+例如选中“水母老是发育”，轻按 Ctrl，再按 →，分三次按空格，
+最后轻按 Ctrl，就能改成“水木老师法语”。这些键可以依次按。
+部分应用会接管快捷键或自行显示候选项。若轻按 Ctrl 没有反应，
+可以在输入时点击拼写提示旁的“修改”。
+
+浏览器搜索
+
+在 Firefox 普通窗口按 Ctrl + L，输入 nihao，稍等会出现“你好”。
+再输入 .com 就会恢复成 nihao.com。回车直接交给浏览器处理。
+在标为网址或搜索的输入框中，Seam 仅处理正在输入的词，不读取已有
+网址或选区，不检查语法，也不自动补句末标点。隐私输入框仍会跳过。
 
 隐私与限制
 
 所有预测都在本机完成，不上传文稿，不读取剪贴板，不保存输入历史。
-上下文默认开启。若应用支持，Duet 可参考同一输入框光标前最多 2,048 个
-UTF-16 代码单元，范围限于当前段落和前四段。已经提交的段落不会被修改。
-按 Ctrl + Shift + F12 或在 F2 候选框中点击“上下文”即可关闭。
-关闭后仍可利用当前短语进行判断。仅保存开关状态。
+在应用支持的普通输入框中，Seam 自动参考同一输入框光标前最多 2,048 个
+UTF-16 代码单元，范围限于当前段落和前四段。主动选中文字后轻按 Ctrl，
+可读取同一行内最多 96 个 UTF-16 代码单元，修改只作用于选区。
+网址栏和搜索框只处理正在输入的词。拼写提示、空格偏好和手动记住的词条保存在
+当前用户的 Windows 注册表中。最多记住 128 个词条，汉字与拼音以
+明文保存。已记住的名字可能优先于其他同音词。
 
-当应用标明密码、PIN 或隐私输入框时，Duet 会跳过这些区域。自定义控件
+当应用标明密码、PIN 或隐私输入框时，Seam 会跳过这些区域。自定义控件
 有时无法提供这些信息。输入敏感内容或代码时请使用原来的键盘。自动更正
 可能出错，也可能误改人名或网络用语。
 
@@ -164,5 +324,13 @@ UTF-16 代码单元，范围限于当前段落和前四段。已经提交的段�
 和 ARM64 组件。已在模拟编辑器中测试，仍需在真实 Windows 应用中验证。
 部分远程、沙盒或自定义编辑器可能不支持 Windows 文本服务。
 
+如需保留自己记住的词条，请在卸载前打开 Windows 注册表编辑器，找到
+
+    HKEY_CURRENT_USER\Software\Seam\InputMethod\Names
+
+如果此项存在，右键点击 Names，选择“导出”。备份包含明文词条，请妥善保管。
+安装新版后，打开“文件 → 导入”，只导入自己导出且未经修改的备份。
+
 卸载或更新前，先切换到其他键盘并关闭正在输入的应用。在“设置 → 应用 →
-已安装的应用”里找到 Duet Input Method 并卸载。若文件仍在使用，请重启。
+已安装的应用”里找到 Seam Input Method 并卸载。重启后再安装新版。
+卸载会清除运行卸载程序的账号所保存的设置和词条。其他账号的设置仍会保留。

@@ -1,5 +1,6 @@
 #include "keyboard.hpp"
-namespace duet {
+#include "forms.hpp"
+namespace seam {
 bool Keyboard::marker(wchar_t c){
     // Latin letters outside ASCII and combining accents belong to the
     // same word. Do not reinterpret the remaining letters in e.g. Cécile.
@@ -16,12 +17,15 @@ bool Keyboard::resolution(Stroke k)const{
     if(k.key==Key::Character)return raw.size()>=192;
     return !(k.key==Key::Boundary&&(marker(k.typed)||k.typed=='-'));
 }
-Edit Keyboard::press(const Dictionary& dict,Stroke key,const Choice &answer,int index){
+Edit Keyboard::press(const Dictionary& dict,Stroke key,const Choice &answer,int index,bool keepSpace){
     if(paused()){
+        if(key.key==Key::Cancel){clear();return {{},true,true};}
         if(key.key==Key::Boundary&&key.typed==96){code=!code;verbatim=false;}
         if(key.key==Key::Space||key.key==Key::Accept||key.key==Key::Finish||key.key==Key::ForceSpace){
-            verbatim=false;
-            if(key.key==Key::Accept||key.key==Key::Finish)code=false;
+            // Protection is local to one token. An accidental unmatched
+            // backtick must not switch off conversion for the rest of a
+            // paragraph. A matched pair can still end the token earlier.
+            verbatim=code=false;
         }
         history=History{};
         // A protected token is never put into the predictor. On Windows,
@@ -52,7 +56,7 @@ Edit Keyboard::press(const Dictionary& dict,Stroke key,const Choice &answer,int 
         else raw.pop_back();
         if(raw.size()<acceptedLength){acceptedLength=0;accepted.clear();}
         if(!active()){resetInput();return {{},true};}
-        if(acceptedLength)shown=accepted+(pending()?L"":L" "+widen(raw.substr(acceptedLength)));
+        if(acceptedLength)shown=accepted+(pending()&&!keepSpace?L"":L" "+widen(raw.substr(acceptedLength)));
         else shown=Engine::literal(raw,history);
         return {shown,false};
     }
@@ -66,7 +70,7 @@ Edit Keyboard::press(const Dictionary& dict,Stroke key,const Choice &answer,int 
     if(!active()){
         // A Unicode packet (such as an emoji) belongs to the app. Restore
         // a deferred separator before it, then pass the packet through.
-        if(key.key==Key::External&&history.gap){
+        if(key.key==Key::External&&history.gap&&!history.spaceWritten){
             history=History{};
             return {L" ",true,false};
         }
@@ -82,15 +86,22 @@ Edit Keyboard::press(const Dictionary& dict,Stroke key,const Choice &answer,int 
     wstring chosen=answer.text;
     if(index>0&&(size_t)index<=answer.options.size())chosen=answer.options[index-1];
     if(hard||chosen.empty())chosen=Engine::literal(raw,history);
-    if(pending()&&key.key!=Key::Literal){chosen=accepted;if(!chosen.empty()&&!han(chosen.back()))chosen+=L' ';}
+    // Single-letter list markers such as (a), a) and [a] are common in
+    // English documents. A Han context can still end a parenthesis in 啊.
+    if(symbol&&!index&&raw=="a"&&(key.typed==L')'||key.typed==L']')&&
+       !history.gap&&(!history.nearby||!history.nearby->afterHan))chosen=L"a";
+    if(pending()&&key.key!=Key::Literal){chosen=accepted;if(!chosen.empty()&&(keepSpace||!han(chosen.back())))chosen+=L' ';}
     if(dot)chosen=hard?Engine::literal(raw,history)+wstring(dot,L'.'):shown;
     // Waiting for another syllable or an English disambiguator is bounded.
     // The current result is already visible directly at the caret.
     bool space=key.key==Key::Space;
-    if(space&&!pending()&&!dot&&!index&&answer.defer){
+    bool separated=keepSpace&&!chosen.empty()&&han(chosen.back());
+    // 啊 and 了 may turn out to start a Latin phrase. Keep one word of
+    // look-ahead while still displaying the physical space immediately.
+    if(space&&(!separated||reconsiderWord(raw))&&!pending()&&!dot&&!index&&answer.defer){
         accepted=chosen;raw+=' ';acceptedLength=raw.size();
         shown=chosen;
-        if(!shown.empty()&&!han(shown.back()))shown+=L' ';
+        if(!shown.empty()&&(keepSpace||!han(shown.back())))shown+=L' ';
         return {shown,false};
     }
     if(symbol&&key.typed==L'.'&&!pending()&&dot<3&&!index&&
@@ -104,7 +115,8 @@ Edit Keyboard::press(const Dictionary& dict,Stroke key,const Choice &answer,int 
     }
     if(space&&!dot&&!pending())history=Engine::accept(dict,history,chosen,true);
     else history=History{};
-    if(key.key==Key::ForceSpace||(space&&(chosen.empty()||!han(chosen.back())||pending())))chosen+=L' ';
+    if(key.key==Key::ForceSpace||(space&&(keepSpace||chosen.empty()||!han(chosen.back())||pending())))chosen+=L' ';
+    history.spaceWritten=keepSpace&&history.gap;
     resetInput();
     return {chosen,true,key.key!=Key::Finish&&key.key!=Key::External};
 }

@@ -42,7 +42,7 @@ def vocabulary(jieba):
         if pos.startswith('vn'):tag|=1
         tags[w]=tag
         priority[w]=math.log(int(n)+1)+(.5 if tag else 0)+(.4 if len(w)==2 else 0)
-    raw=gzip.decompress((HERE.parent/'duet3/assets/lexicon.gz').read_bytes())
+    raw=gzip.decompress((HERE.parent/'resources/assets/lexicon.gz').read_bytes())
     size=struct.unpack_from('<I',raw)[0]
     pairs=[a for a,b in json.loads(raw[4:4+size])['pairs']]
     r=array('H');r.frombytes(raw[4+size:])

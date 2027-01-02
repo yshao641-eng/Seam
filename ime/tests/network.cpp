@@ -2,7 +2,7 @@
 #include <cstdio>
 #include <chrono>
 #include <fstream>
-using namespace duet;
+using namespace seam;
 int main(int argc,char **argv) {
     if(argc<2)return 64;
     std::ifstream f(argv[1],std::ios::binary);

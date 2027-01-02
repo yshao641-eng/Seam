@@ -1,7 +1,7 @@
 #pragma once
 #include "engine.hpp"
 
-namespace duet {
+namespace seam {
 // Summaries cross automatic composition boundaries. Rewrites only ever
 // affect text inside the current, still live TSF composition.
 struct Sentence {
@@ -16,6 +16,6 @@ struct Polished {
     Sentence after;
 };
 enum class End { Keep, Return, DoubleSpace };
-Polished polish(const Dictionary& dict,const Sentence& before,wstring_view text,End action=End::Keep);
+Polished polish(const Dictionary& dict,const Sentence& before,wstring_view text,End action=End::Keep,bool keepSpace=false);
 void correctSpelling(const Dictionary& dict,const History& history,const string& input,Choice& answer);
 }

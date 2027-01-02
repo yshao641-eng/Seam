@@ -1,11 +1,4 @@
-Duet 3 • Offline Chinese and English typing editor
-
-The embedded Transformer is msime/pinyin-ime-keystroke-reranker-8M, revision
-ea91fcbc94ab8d801faab250ee02d78ed0de5b77. Its original ORT weights,
-model.json and vocabulary are distributed unchanged under Apache-2.0.
-https://huggingface.co/msime/pinyin-ime-keystroke-reranker-8M
-The WebAssembly inference engine in Duet uses separate activation quantization.
-Results can vary slightly from the standard ONNX Runtime implementation.
+Seam dictionary and linguistic resources
 
 The Pinyin lexicon is adapted from 万象词库, amzxyz and contributors, revision
 20836e9d4fad502e2804e0a6b91c1072312b2bdc, CC BY 4.0.

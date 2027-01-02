@@ -1,7 +1,7 @@
 """Make compact English edit statistics from the EWT train split only.
 
 The counts and forms are an adaptation of Universal Dependencies English
-Web Treebank r2.16. See Notices.txt and duet3/assets/ewt-license.txt (BY-SA).
+Web Treebank r2.16. See Notices.txt and resources/assets/ewt-license.txt (BY-SA).
 The keyboard consumes the generated file and never trains on user text.
 """
 import argparse

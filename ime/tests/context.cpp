@@ -1,8 +1,11 @@
 #include "engine.hpp"
+#include "runs.hpp"
 #include "util.hpp"
-using namespace duet;
+using namespace seam;
 int main(int argc,char **argv){
     if(argc<3)return 64;
+    const bool fallback=string_view(argv[2])=="--fallback";
+    if(fallback&&argc<4)return 64;
     const auto data=loadBytes(argv[1]);
     Dictionary dict(data.data());Engine model(dict);
     int good=0,total=0;
@@ -15,7 +18,7 @@ int main(int argc,char **argv){
         std::replace(field.begin(),field.end(),L'¶',L'\n');
         History h;h.nearby=Nearby::collect(dict,field);
         model.clear();
-        auto selection=model.suggest(parts[1],h);
+        auto selection=fallback?quickReading(dict,parts[1],h):model.suggest(parts[1],h);
         auto result=bytes(selection.text);
         bool pass=parts.size()<3||result==parts[2];
         if(parts.size()>=4)for(auto& alt:split(parts[3]))if(alt!=result&&
@@ -28,7 +31,7 @@ int main(int argc,char **argv){
         }
         if(parts.size()>2){total++;if(pass)good++;}
     };
-    for(int index=2;index<argc;index++){
+    for(int index=fallback?3:2;index<argc;index++){
         if(argv[index][0]=='=')process(argv[index]+1);
         else{
             std::ifstream f(argv[index]);if(!f)return 64;

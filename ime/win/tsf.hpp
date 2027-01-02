@@ -13,13 +13,13 @@
 #include <new>
 #include <utility>
 
-namespace duet::win {
-inline constexpr GUID ServiceId{0x2fd9b666,0x21a7,0x41fc,{0xbb,0xa9,0xba,0xb1,0x45,0xed,0xe1,0x97}};
-inline constexpr GUID ProfileId{0xedafe327,0x608f,0x4c2f,{0x92,0x10,0x00,0x4e,0x71,0x87,0x13,0x50}};
-inline constexpr GUID AttributeId{0x4be0f8e9,0x8ba3,0x42e2,{0x8d,0x0a,0x0d,0xbf,0xaf,0x89,0xc1,0x05}};
+namespace seam::win {
+inline constexpr GUID ServiceId{0xc42dc7aa,0x883f,0x4e4a,{0x96,0x05,0x61,0x83,0xb4,0x87,0x58,0x3e}};
+inline constexpr GUID ProfileId{0xcdec8368,0x65b8,0x4b5d,{0xac,0xac,0x9b,0xe0,0x4e,0x45,0x79,0xb6}};
+inline constexpr GUID AttributeId{0x1eda91a3,0x3dc1,0x409e,{0x89,0xb6,0x71,0x95,0x29,0x01,0x05,0x07}};
 inline constexpr LANGID Language=0x0804;
-inline constexpr wchar_t Name[]=L"Duet · English + 拼音";
-inline constexpr wchar_t Layout[]=L"0x0804:{2FD9B666-21A7-41FC-BBA9-BAB145EDE197}{EDAFE327-608F-4C2F-9210-004E71871350}";
+inline constexpr wchar_t Name[]=L"Seam · English + 拼音";
+inline constexpr wchar_t Layout[]=L"0x0804:{C42DC7AA-883F-4E4A-9605-6183B487583E}{CDEC8368-65B8-4B5D-ACAC-9BE04E4579B6}";
 // Windows SDK interfaces not yet declared by every MinGW release.
 inline constexpr GUID ProcessorExId{0x6e4e2102,0xf9cd,0x433d,{0xb4,0x96,0x30,0x3c,0xe0,0x3a,0x65,0x07}};
 struct ProcessorEx: ITfTextInputProcessor {
@@ -79,11 +79,11 @@ struct Tracked {
     Tracked(const Tracked&)=delete;
     ~Tracked(){InterlockedDecrement(&objects);}
 };
-#define DUET_REFS \
+#define SEAM_REFS \
     ULONG STDMETHODCALLTYPE AddRef() override {return InterlockedIncrement(&refs);} \
     ULONG STDMETHODCALLTYPE Release() override {ULONG n=InterlockedDecrement(&refs);if(!n)delete this;return n;}
-#define DUET_SINGLE(T) \
-    DUET_REFS \
+#define SEAM_SINGLE(T) \
+    SEAM_REFS \
     HRESULT STDMETHODCALLTYPE QueryInterface(REFIID iid,void **p)override{ \
         if(!p)return E_POINTER;*p=nullptr; \
         if(iid!=IID_IUnknown&&iid!=IID_##T)return E_NOINTERFACE; \

@@ -1,10 +1,10 @@
 #include "tsf.hpp"
-namespace duet::win {
+namespace seam::win {
 HINSTANCE module=nullptr;
 volatile LONG objects=0;
 class Factory final: public IClassFactory, Tracked {
 public:
-    DUET_SINGLE(IClassFactory)
+    SEAM_SINGLE(IClassFactory)
     HRESULT STDMETHODCALLTYPE CreateInstance(IUnknown *outer,REFIID iid,void **out)override{
         if(!out)return E_POINTER;
         *out=nullptr;
@@ -19,14 +19,14 @@ public:
 }
 
 extern "C" BOOL WINAPI DllMain(HINSTANCE instance,DWORD why,LPVOID){
-    if(why==DLL_PROCESS_ATTACH)duet::win::module=instance;
+    if(why==DLL_PROCESS_ATTACH)seam::win::module=instance;
     return TRUE;
 }
 STDAPI DllCanUnloadNow(){
-    return InterlockedCompareExchange(&duet::win::objects,0,0)==0?S_OK:S_FALSE;
+    return InterlockedCompareExchange(&seam::win::objects,0,0)==0?S_OK:S_FALSE;
 }
 STDAPI DllGetClassObject(REFCLSID clsid,REFIID iid,void **out){
-    using namespace duet::win;
+    using namespace seam::win;
     if(!out)return E_POINTER;
     *out=nullptr;
     if(clsid!=ServiceId)return CLASS_E_CLASSNOTAVAILABLE;
@@ -35,5 +35,5 @@ STDAPI DllGetClassObject(REFCLSID clsid,REFIID iid,void **out){
     HRESULT hr=f->QueryInterface(iid,out);f->Release();
     return hr;
 }
-STDAPI DllRegisterServer(){return duet::win::registerService(true);}
-STDAPI DllUnregisterServer(){return duet::win::registerService(false);}
+STDAPI DllRegisterServer(){return seam::win::registerService(true);}
+STDAPI DllUnregisterServer(){return seam::win::registerService(false);}

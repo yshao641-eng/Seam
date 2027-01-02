@@ -1,4 +1,4 @@
-LIBRARY Duet32
+LIBRARY Seam32
 EXPORTS
     DllCanUnloadNow=DllCanUnloadNow@0 PRIVATE
     DllGetClassObject=DllGetClassObject@12 PRIVATE

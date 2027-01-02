@@ -1,5 +1,5 @@
 #include "proof.hpp"
-namespace duet {
+namespace seam {
 namespace {
 struct Misspelling {string_view word,fixed;};
 // Some high-frequency mistakes have their own word-frequency entries, so
@@ -22,19 +22,10 @@ constexpr Misspelling common[]={
     {"knwo","know"},{"waht","what"},{"taht","that"},{"woudl","would"},
     {"hwo","how"},{"yuor","your"},{"yoir","your"},{"uou","you"}
 };
-bool adjacent(char a,char b){
-    constexpr string_view rows[]={"qwertyuiop","asdfghjkl","zxcvbnm"};
-    int x=0,y=0,u=0,v=0;
-    for(int j=0;j<3;j++){
-        const int offset=j==0?0:j==1?1:3;
-        if(auto i=rows[j].find(a);i!=string_view::npos){x=(int)i*4+offset;y=j;}
-        if(auto i=rows[j].find(b);i!=string_view::npos){u=(int)i*4+offset;v=j;}
-    }
-    return std::abs(x-u)<=4&&std::abs(y-v)<=1;
-}
 string corrected(const Dictionary& dict,const string& word,const string& previous){
     if(word.size()<3||word.size()>23||
        !std::all_of(word.begin(),word.end(),lower))return {};
+    if(word=="tis"&&oneOf(previous,"correct fix check review edit read write try change copy paste"))return "this";
     for(auto &entry:common)if(entry.word==word)return string(entry.fixed);
     if(word.size()<4||dict.rank(word)||!dict.proof("w:"+word).empty()||
        !dict.syllables(word).empty()||!dict.shortcuts(word).empty()||

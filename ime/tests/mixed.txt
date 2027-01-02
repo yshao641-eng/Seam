@@ -1,0 +1,56 @@
+wojintianyoumeeting|我今天有 meeting
+woxiangchiapple|我想吃 apple
+nihaohello|你好 hello
+hellonihao|Hello 你好
+nihaoI'm ready|你好 I'm ready
+wojintianveryhappy|我今天 very happy
+completely cookedle|Completely cooked 了
+woxiangmaicoffeele|我想买 coffee 了
+i lovezhongguo|I love 中国
+wozaiMicrosoftWordlidazi|我在 Microsoft Word 里打字
+woyongworddazi|我用 word 打字
+nihaohowareyou?|你好 how are you?
+# Switch without a space, then switch back or continue in English.
+woyoumeetingatthree|我有 meeting at three
+nihaomyfriend|你好 my friend
+wohenhappy|我很 happy
+nikeyihelpme|你可以 help me
+haodeletsgoba|好的 let's go 吧
+womingtianyoumeeting|我明天有 meeting
+jinwanqugymma|今晚去 gym 吗
+woxiangchihamburgerhefries|我想吃 hamburger 和 fries
+womingtianzaiStarbucksjian|我明天在 Starbucks 见
+wozaiOpenAIgongzuo|我在 OpenAI 工作
+woxiangquparkkanfengjing|我想去 park 看风景
+woxiangchiMcDonald'sle|我想吃 McDonald's 了
+zhegekeyboardhenhaoyong|这个 keyboard 很好用
+wozaibeijingqwertywozaitianjin|我在北京 qwerty 我在天津
+wohenkaixinzzzznixianzainali|我很开心 zzzz 你现在哪里
+wozaishanghaiworking|我在上海 working
+wozaiwindowslidazi|我在 windows 里打字
+wojintianxiangchifanranhouqugoumaichocolate|我今天想吃饭然后去购买 chocolate
+generally|generally
+completely cooked le|Completely cooked 了
+wozaicafeyongMacBookdazi|我在 cafe 用 MacBook 打字
+you are reading an alexandrine|You are reading an alexandrine
+# An English name can be followed immediately by more Pinyin.
+wozaiFirefoxlimiandazi|我在 Firefox 里面打字
+wozaifirefoxlidazi|我在 firefox 里打字
+wozaiChromelidazi|我在 Chrome 里打字
+wozaiSeamlidazi|我在 Seam 里打字
+woyongSeamdazi|我用 Seam 打字
+wozaiFirefoxliyouyigebug|我在 Firefox 里有一个 bug
+keyiyongFirefoxma|可以用 Firefox 吗
+wozaiKiwilidazi|我在 Kiwi 里打字
+wozaiPhotongongzuo|我在 Photon 工作
+wozaiphotongongzuo|我在 photon 工作
+wozaifirefoxlichadongxi|我在 firefox 里查东西
+woyongFirefoxchadongxi|我用 Firefox 查东西
+woyong Firefox chadongxi|我用 Firefox 查东西
+wozai Firefox lidazi|我在 Firefox 里打字
+woyonggooglechadongxi|我用 google 查东西
+woyaoqushop|我要去 shop
+woyaoqushuo|我要去说
+wozaicafedazi|我在 cafe 打字
+Firefox|Firefox
+a workshop|A workshop

@@ -3,10 +3,10 @@
 #include <fstream>
 #include <iostream>
 #include <chrono>
-using namespace duet;
+using namespace seam;
 inline vector<Byte> loadBytes(const char *file){
     std::ifstream f(file,std::ios::binary|std::ios::ate);
-    if(!f.good()||f.tellg()!=std::streampos(pack::size)){std::cerr<<"Need Duet.dat\n";exit(1);}
+    if(!f.good()||f.tellg()!=std::streampos(pack::size)){std::cerr<<"Need Seam.dat\n";exit(1);}
     f.seekg(0);
     vector<Byte> b(pack::size);f.read((char*)b.data(),b.size());return b;
 }

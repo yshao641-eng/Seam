@@ -12,7 +12,7 @@ import sys
 import pack
 
 HERE = Path(__file__).resolve().parent
-BASE = HERE.parent / 'duet3'
+BASE = HERE.parent / 'resources'
 TARGETS = {'x64': 'x86_64', 'x86': 'x86', 'arm64': 'aarch64'}
 MACHINES = {'x64': 0x8664, 'x86': 0x14c, 'arm64': 0xaa64}
 LIBS = ['-lole32','-loleaut32','-luuid','-ladvapi32','-luser32','-lgdi32','-lbcrypt']
@@ -51,7 +51,7 @@ def stage_data(out):
     out.mkdir(parents=True,exist_ok=True)
     # A missing or edited header invalidates the pack as well as the DLLs.
     stamp = out/'data.build'
-    dat,header = out/'Duet.dat',out/'pack.h'
+    dat,header = out/'Seam.dat',out/'pack.h'
     key = digest(DATA_FILES)
     if not (dat.exists() and header.exists() and stamp.is_file()
             and stamp.read_text()==key+digest([dat,header])):
@@ -65,19 +65,19 @@ def notices():
     assets = BASE/'assets'
     s = read(BASE/'NOTICE.txt')
     # Keep upstream credits. Describe the layout and runtime in this build.
-    intro = """Duet Input Method 4.0 beta
+    intro = """Seam Input Method 4.1 beta 4
 Offline English and Pinyin keyboard for Windows
 
 The embedded Transformer is msime/pinyin-ime-keystroke-reranker-8M, revision
 ea91fcbc94ab8d801faab250ee02d78ed0de5b77, licensed under Apache-2.0.
 https://huggingface.co/msime/pinyin-ime-keystroke-reranker-8M
 
-Duet repacks the parameters into a native SIMD layout and indexes the vocabulary.
+Seam repacks the parameters into a native SIMD layout and indexes the vocabulary.
 Activation quantization is implemented in C++. Predictions can differ slightly
 from ONNX Runtime. The attribution in model.json and the upstream model notice
-are also embedded in Duet.dat. The source package contains the original model.
+are also embedded in Seam.dat. The source package contains the original model.
 
-Duet's dictionary data uses new binary lookup tables. Its additional chat
+Seam's dictionary data uses new binary lookup tables. Its additional chat
 spellings and ranking adjustments are included in the source package. The
 adapted conversational, English and basic dictionary data retain CC BY-SA 4.0.
 The additional English word frequencies, word pairs, part-of-speech tags,
@@ -102,7 +102,7 @@ https://tweakcn.com/r/themes/nature.json
 https://github.com/jnsahaj/tweakcn
 
 """
-    s = intro + s[s.index('The Pinyin lexicon'):].replace('for this editor', 'for Duet')
+    s = intro + s[s.index('The Pinyin lexicon'):].replace('for this editor', 'for Seam')
     for path in [model/'NOTICE',model/'model.json',model/'LICENSE',
                  assets/'wanxiang-license.txt',assets/'basic-credits.txt',
                  assets/'jieba-license.txt',assets/'crow-notice.txt',assets/'crow-license.md',
@@ -114,12 +114,12 @@ def windows_text(dest, text):
     dest.write_bytes((text.replace('\r\n','\n').replace('\n','\r\n')).encode('utf-8-sig'))
 
 def stage_docs(out):
-    for p in (HERE/'assets/duet.ico', HERE/'assets/setup-panel.bmp', HERE/'win/Duet.rc'):
+    for p in (HERE/'assets/seam.ico', HERE/'assets/setup-panel.bmp', HERE/'win/Seam.rc'):
         shutil.copyfile(p, out/p.name)
     shutil.copyfile(BASE/'model/model.json',out/'model.json')
     windows_text(out/'Notices.txt',notices())
     windows_text(out/'Read me.txt',(HERE/'packaging/Read me.txt').read_text(encoding='utf-8'))
-    windows_text(out/'Duet.nsi',(HERE/'packaging/Duet.nsi').read_text(encoding='utf-8'))
+    windows_text(out/'Seam.nsi',(HERE/'packaging/Seam.nsi').read_text(encoding='utf-8'))
 
 def check_pe(file,arch,dll):
     data=file.read_bytes()
@@ -137,13 +137,13 @@ def build_arch(out, arch, version, jobs, tests):
     folder=out/arch
     folder.mkdir(exist_ok=True)
     target=TARGETS[arch]+'-windows-gnu'
-    name='Duet32' if arch=='x86' else 'Duet'
+    name='Seam32' if arch=='x86' else 'Seam'
     dll=folder/(name+'.dll')
-    resource=folder/'Duet.res'
-    resources=[out/'Duet.rc',out/'duet.ico']
+    resource=folder/'Seam.res'
+    resources=[out/'Seam.rc',out/'seam.ico']
     defs=HERE/'win'/(name+'.def')
-    rc=['/d','DUET_X86'] if arch=='x86' else []
-    cached(resource,resources,version+arch,lambda:run(ZIG+['rc',*rc,'/fo',resource,'Duet.rc'],out))
+    rc=['/d','SEAM_X86'] if arch=='x86' else []
+    cached(resource,resources,version+arch,lambda:run(ZIG+['rc',*rc,'/fo',resource,'Seam.rc'],out))
     flags=['-target',target,*FLAGS,'-I'+str(out),'-I'+str(HERE/'win'),'-I'+str(HERE/'engine')]
     baseline=[*HEADERS,out/'pack.h',HERE/'build.py']
     def compile_file(source):
@@ -157,8 +157,8 @@ def build_arch(out, arch, version, jobs, tests):
     cached(dll,[*objects,resource,defs,HERE/'build.py'],version,lambda:run(link,out))
     check_pe(dll,arch,True)
     if tests:
-        cached(folder/'Duet.dat',[out/'Duet.dat'],'test data',
-               lambda:shutil.copyfile(out/'Duet.dat',folder/'Duet.dat'))
+        cached(folder/'Seam.dat',[out/'Seam.dat'],'test data',
+               lambda:shutil.copyfile(out/'Seam.dat',folder/'Seam.dat'))
         for name in TEST_PROGRAMS:
             source=HERE/'tests'/(name+'.cpp')
             program=folder/(name+'.exe')
@@ -188,8 +188,8 @@ def main():
     if not args.no_setup:
         print('Packaging the universal installer',flush=True)
         nsis=os.environ.get('MAKENSIS','makensis')
-        run([nsis,('/V3' if os.name=='nt' else '-V3'),'Duet.nsi'],out)
-        setup=out/'Duet-IME-Setup.exe'
+        run([nsis,('/V3' if os.name=='nt' else '-V3'),'Seam.nsi'],out)
+        setup=out/'Seam-Setup.exe'
         check_pe(setup,'x86',False)
         print(hashlib.sha256(setup.read_bytes()).hexdigest(),setup)
 

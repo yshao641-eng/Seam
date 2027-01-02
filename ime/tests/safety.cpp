@@ -2,7 +2,7 @@
 #include "util.hpp"
 #include <random>
 
-using namespace duet;
+using namespace seam;
 #define CHECK(x) do{if(!(x)){std::cerr<<"Failed at "<<__LINE__<<" "<<#x<<"\n";return 2;}}while(false)
 int main(int argc,char** argv) {
     if(argc!=2)return 64;

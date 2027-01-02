@@ -3,7 +3,7 @@
 #include <deque>
 #include <atomic>
 
-namespace duet {
+namespace seam {
 // One instance per active keyboard context. All immutable weights are shared
 // through the read-only file mapping. Only evaluated prefixes allocate states.
 class Network {

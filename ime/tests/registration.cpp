@@ -2,7 +2,7 @@
 // architecture. Does not install, enable or switch any input methods.
 #include "tsf.hpp"
 #include <iostream>
-using namespace duet::win;
+using namespace seam::win;
 
 static int probe(){
     Ptr<ProcessorEx> processor;

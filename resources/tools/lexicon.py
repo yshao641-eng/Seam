@@ -1,4 +1,4 @@
-"""Make a compact, syllable-aligned lexicon from Wanxiang and Duet's existing phrases."""
+"""Make a compact, syllable-aligned lexicon from Wanxiang and Seam's existing phrases."""
 from importlib.util import find_spec
 import sys, collections, json, re, math, struct, gzip, unicodedata
 from pathlib import Path

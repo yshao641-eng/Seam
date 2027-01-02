@@ -1,7 +1,7 @@
 #pragma once
 #include "text.hpp"
 
-namespace duet {
+namespace seam {
 // A snapshot is confined to one active composition. Longer-range evidence
 // consists of vocabulary IDs and distances, never the document paragraphs.
 struct Nearby {

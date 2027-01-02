@@ -1,9 +1,11 @@
 #include "writer.hpp"
 #include "util.hpp"
-using namespace duet;
+using namespace seam;
 namespace {
 wstring type(Engine& model,const Dictionary& dict,wstring_view input,bool trace){
     Writer keyboard;
+    // ⇄ models the optional Join Pinyin preference for this test line.
+    if(!input.empty()&&input.front()==L'⇄'){keyboard.setKeepSpace(false);input.remove_prefix(1);}
     wstring written;
     auto answer=[&](){
         auto result=model.suggest(keyboard.input(),keyboard.left());
@@ -38,6 +40,10 @@ wstring type(Engine& model,const Dictionary& dict,wstring_view input,bool trace)
         if(keyboard.paused()&&ch!=L' '&&ch!=96){written+=ch;continue;}
         if(!keyboard.active()&&!keyboard.paused()&&key.key==Key::Character)
             keyboard.setNearby(Nearby::collect(dict,written));
+        if(keyboard.rollover(key)){
+            invoke({Key::Accept});
+            keyboard.setNearby(Nearby::collect(dict,written));
+        }
         if(!invoke(key).consume)written+=ch;
     }
     return written+(keyboard.composingWord()?keyboard.preview(dict,answer()).text:keyboard.display());
@@ -56,6 +62,9 @@ int main(int argc,char**argv){
         auto result=bytes(type(model,dict,utf8(parts[0]),trace));
         if(parts.size()==1)std::cout<<parts[0]<<" -> "<<result<<"\n";
         else{
+            // Keep expected trailing spaces visible in the fixtures.
+            for(size_t pos=0;(pos=parts[1].find("␠",pos))!=string::npos;pos++)
+                parts[1].replace(pos,3," ");
             ++total;
             if(result==parts[1])++good;
             else std::cout<<"["<<parts[0]<<"] -> ["<<result<<"] <> ["<<parts[1]<<"]\n";

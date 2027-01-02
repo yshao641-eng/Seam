@@ -1,6 +1,6 @@
 #include "keyboard.hpp"
 #include "util.hpp"
-using namespace duet;
+using namespace seam;
 // Run the actual composition state machine, including every boundary.
 // This intentionally does not call the editor's whole-string conversion.
 wstring type(Engine& engine,const Dictionary& d,const wstring& input,bool verbose){
@@ -46,7 +46,7 @@ int main(int argc,char **argv) {
         wstring result;
         size_t n=0;while(n<text.size()&&han(text[n]))n++;
         // A leading Han literal in a fixture denotes text already accepted
-        // through Duet. This is a predictor-context test, not a paste test.
+        // through Seam. This is a predictor-context test, not a paste test.
         size_t start=n+(n&&n<text.size()&&text[n]==L' ');
         if(n&&start<text.size()&&narrow(text.substr(start)).size()==text.size()-start){
             History h;h.consume(dict,text.substr(0,n),start>n);

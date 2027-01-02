@@ -2,13 +2,16 @@
 #include "net.hpp"
 #include "semantics.hpp"
 
-namespace duet {
+namespace seam {
 struct Word {
     wstring text;
     double frequency=0;
     int priority=0,chat=0;
     bool noun=false;
 };
+// Read a single entry without constructing a predictor or touching its
+// worker-thread caches. Used for on-demand spelling corrections too.
+vector<Word> dictionaryWords(const Dictionary&,const string& key);
 struct Hypothesis {
     wstring text;
     string corrected;
@@ -33,10 +36,12 @@ class Predictor {
     Repairs paired(const string& key);
     Beam paths(const string& key,int limit);
     double nounBias(const Hypothesis& h,const wstring& left) const;
-    void score(Beam& pool,const wstring& context);
+    enum class Ranking { Neural, Lexical };
+    void scoreLexical(Beam& pool,const wstring& context);
+    void score(Beam& pool,const wstring& context,Ranking mode=Ranking::Neural);
     Beam readings(const string& key,const wstring& context);
-    void applyTopics(const string& key,Beam& ranked,const wstring& context,const Nearby* nearby);
-    void applyReference(Beam&,const wstring& context,const Nearby* nearby);
+    void applyTopics(const string& key,Beam& ranked,const wstring& context,const Nearby* nearby,Ranking mode);
+    void applyReference(Beam&,const wstring& context,const Nearby* nearby,Ranking mode);
 public:
     explicit Predictor(const Dictionary& t);
     void watch(const std::atomic<uint32_t>& current,uint32_t job){lm.watch(current,job);}
@@ -48,6 +53,10 @@ public:
     bool needsObject(const string& key,wstring_view left);
     bool neighborEdit(const string& a,const string& b)const;
     Repairs repairSyllable(const string& key)const;
+    // A bounded pass for a missed interactive deadline.
+    // Uses the read-only lexicon and semantic index without neural inference.
+    string quickRepair(const string& key);
+    Beam lexical(const string& key,const wstring& context,const Nearby *nearby);
     Beam predict(const string& key,const wstring &context={},const wstring &right={},
                  const Repairs& target={},bool edit=true,const Nearby* nearby=nullptr);
 };

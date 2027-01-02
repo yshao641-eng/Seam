@@ -1,5 +1,5 @@
 #include "semantics.hpp"
-namespace duet {
+namespace seam {
 uint64_t Meanings::key(wstring_view word){
     if(word.size()<2||word.size()>4)return 0;
     uint64_t k=0;
@@ -122,7 +122,7 @@ std::shared_ptr<const Nearby> Nearby::collect(const Dictionary& d,wstring_view b
             }else if(c==L',')c=L'，';
             else if(c==L'.')c=L'。';
             // Do not splice Chinese fragments across an omitted name,
-            // number or address. For instance "我的名字是 Hardy，" must
+            // number or address. For instance "我的名字是 Morgan，" must
             // not become the misleading LM prefix "我的名字是，".
             else if(isLatin(c)||(c>=L'0'&&c<=L'9')||c==L'@'||c==L'/')break;
             else if(!contains(wstring_view(L"。？！!?；，：、"),c))continue;
@@ -192,7 +192,11 @@ std::shared_ptr<const Nearby> Nearby::collect(const Dictionary& d,wstring_view b
         if(c==L','||c==L'，'||c==L':'||c==L'：')local=false;
         --end;
     }
-    if(out->terms.empty()&&out->immediate.empty()&&out->previous.empty()&&out->priorClause.empty()&&!out->referent)return {};
+    // A closing bracket can carry sentence position even with no topic
+    // terms. Keep that flag so "(a) apples " doesn't become "(a) Apples ".
+    bool afterBracket=last!=wstring_view::npos&&(before[last]==L')'||before[last]==L']');
+    if(!afterBracket&&out->terms.empty()&&out->immediate.empty()&&out->previous.empty()&&
+       out->priorClause.empty()&&!out->referent)return {};
     std::reverse(out->immediate.begin(),out->immediate.end());
     return out;
 }

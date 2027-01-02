@@ -1,10 +1,10 @@
 #include "tsf.hpp"
 #include "runner.hpp"
 #include "elements.hpp"
-namespace duet::win {
+namespace seam::win {
 namespace {
-constexpr wchar_t classKey[]=L"SOFTWARE\\Classes\\CLSID\\{2FD9B666-21A7-41FC-BBA9-BAB145EDE197}";
-constexpr wchar_t serverKey[]=L"SOFTWARE\\Classes\\CLSID\\{2FD9B666-21A7-41FC-BBA9-BAB145EDE197}\\InprocServer32";
+constexpr wchar_t classKey[]=L"SOFTWARE\\Classes\\CLSID\\{C42DC7AA-883F-4E4A-9605-6183B487583E}";
+constexpr wchar_t serverKey[]=L"SOFTWARE\\Classes\\CLSID\\{C42DC7AA-883F-4E4A-9605-6183B487583E}\\InprocServer32";
 constexpr REGSAM nativeView=sizeof(void*)==8?KEY_WOW64_64KEY:KEY_WOW64_32KEY;
 
 HRESULT writeValue(const wchar_t *path,const wchar_t *key,const std::wstring &value,REGSAM view){
@@ -88,7 +88,7 @@ HRESULT profiles(bool install,const std::wstring& dll) {
 HRESULT registerService(bool install) {
     const auto path=pathOf(module),folder=dirOf(module);
     if(path.empty()||folder.empty())return E_INVALIDARG;
-    const auto secondary=folder+L"Duet32.dll";
+    const auto secondary=folder+L"Seam32.dll";
     if(install){
         ModelFile data;
         if(!data.open(folder))return HRESULT_FROM_WIN32(ERROR_INVALID_DATA);

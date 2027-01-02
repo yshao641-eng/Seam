@@ -73,13 +73,13 @@ wodefajiao。miantuanzaifajiao。|我的发胶。面团在发酵。
 jintiantianqihenhaowoxianggenwodepengyouyiqichuqudayumaoqiuranhouwomenkeyiyiqiquchihuoguoniyaoyiqilaima|今天天气很好我想跟我的朋友一起出去打羽毛球然后我们可以一起去吃火锅你要一起来吗
 jintianwoxiangqugongyuansanburanhouhuijiachifanwanshangwohaixianghepengyouyiqidalanqiuranhouhuijiashuijiao|今天我想去公园散步然后回家吃饭晚上我还想和朋友一起打篮球然后回家睡觉
 # Word boundaries, homophones after English, and less common chat expressions
-wodemingzishiHardy, jinnianwo16suile|我的名字是Hardy, 今年我16岁了
+wodemingzishiMorgan, jinnianwo16suile|我的名字是Morgan, 今年我16岁了
 wojinnian16suile|我今年16岁了
 wojinnian16sui|我今年16岁
 wanshang7dianbanjian|晚上7点半见
 jintian 7 dian ban jian|今天 7 点半见
 mingtianxiawu 5 dian jian|明天下午 5 点见
-nihaoHardy|你好Hardy
+nihaoMorgan|你好Morgan
 woxiangmaiyigeiPhone|我想买一个iPhone
 woxiangmai2beinaicha|我想买2杯奶茶
 woquguo3ci|我去过3次

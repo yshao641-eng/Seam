@@ -13,7 +13,7 @@
 #include <unordered_set>
 #include <vector>
 
-namespace duet {
+namespace seam {
 using std::string;
 using std::wstring;
 using std::string_view;
@@ -44,6 +44,17 @@ inline bool endsAny(wstring_view s,std::initializer_list<wstring_view> options) 
 }
 inline bool han(wchar_t ch) {return ch>=0x3400 && ch<=0x9fff;}
 inline bool lower(char c) {return c>='a' && c<='z';}
+inline bool adjacent(char a,char b){
+    if(!lower(a)||!lower(b))return false;
+    constexpr string_view rows[]={"qwertyuiop","asdfghjkl","zxcvbnm"};
+    int x=0,y=0,u=0,v=0;
+    for(int j=0;j<3;j++){
+        const int offset=j==0?0:j==1?1:3;
+        if(auto i=rows[j].find(a);i!=string_view::npos){x=(int)i*4+offset;y=j;}
+        if(auto i=rows[j].find(b);i!=string_view::npos){u=(int)i*4+offset;v=j;}
+    }
+    return std::abs(x-u)<=4&&std::abs(y-v)<=1;
+}
 inline bool upper(char c) {return c>='A' && c<='Z';}
 inline bool digit(char c) {return c>='0' && c<='9';}
 inline string fold(string s) {for(char& c:s) if(upper(c)) c+=32;return s;}
@@ -109,21 +120,21 @@ struct Table {
         return {};
     }
 };
-#define DUET_TABLE(name) Table name{data,pack::name,pack::name##Data,pack::name##Size}
+#define SEAM_TABLE(name) Table name{data,pack::name,pack::name##Data,pack::name##Size}
 struct Dictionary {
     Bytes data;
-    DUET_TABLE(basic);
-    DUET_TABLE(english);
-    DUET_TABLE(syllables);
-    DUET_TABLE(informal);
-    DUET_TABLE(shortcuts);
-    DUET_TABLE(gloss);
-    DUET_TABLE(topics);
-    DUET_TABLE(verbs);
-    DUET_TABLE(tags);
-    DUET_TABLE(contractions);
-    DUET_TABLE(odds);
-    DUET_TABLE(proof);
+    SEAM_TABLE(basic);
+    SEAM_TABLE(english);
+    SEAM_TABLE(syllables);
+    SEAM_TABLE(informal);
+    SEAM_TABLE(shortcuts);
+    SEAM_TABLE(gloss);
+    SEAM_TABLE(topics);
+    SEAM_TABLE(verbs);
+    SEAM_TABLE(tags);
+    SEAM_TABLE(contractions);
+    SEAM_TABLE(odds);
+    SEAM_TABLE(proof);
     explicit Dictionary(Bytes p):data(p){}
     int rank(string_view text)const {return parseInt(english(text));}
     wstring cue(wstring_view word)const {
@@ -133,5 +144,5 @@ struct Dictionary {
         return utf8(gloss(fold(ascii)));
     }
 };
-#undef DUET_TABLE
+#undef SEAM_TABLE
 }

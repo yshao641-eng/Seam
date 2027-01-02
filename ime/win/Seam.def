@@ -1,4 +1,4 @@
-LIBRARY Duet
+LIBRARY Seam
 EXPORTS
     DllCanUnloadNow PRIVATE
     DllGetClassObject PRIVATE

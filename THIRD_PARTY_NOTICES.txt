@@ -1,16 +1,16 @@
-﻿Duet Input Method 4.0 beta
+Seam Input Method 4.1 beta 4
 Offline English and Pinyin keyboard for Windows
 
 The embedded Transformer is msime/pinyin-ime-keystroke-reranker-8M, revision
 ea91fcbc94ab8d801faab250ee02d78ed0de5b77, licensed under Apache-2.0.
 https://huggingface.co/msime/pinyin-ime-keystroke-reranker-8M
 
-Duet repacks the parameters into a native SIMD layout and indexes the vocabulary.
+Seam repacks the parameters into a native SIMD layout and indexes the vocabulary.
 Activation quantization is implemented in C++. Predictions can differ slightly
 from ONNX Runtime. The attribution in model.json and the upstream model notice
-are also embedded in Duet.dat. The source package contains the original model.
+are also embedded in Seam.dat. The source package contains the original model.
 
-Duet's dictionary data uses new binary lookup tables. Its additional chat
+Seam's dictionary data uses new binary lookup tables. Its additional chat
 spellings and ranking adjustments are included in the source package. The
 adapted conversational, English and basic dictionary data retain CC BY-SA 4.0.
 The additional English word frequencies, word pairs, part-of-speech tags,
@@ -51,7 +51,7 @@ The separate colloquial index in assets/slang.json is derived from the
 Crow Chinese Slang Dictionary v0.7 by Crow Tech Pte Ltd and contributors.
 https://github.com/Crow-Tech-Pte-Ltd/crow-chinese-slang-dictionary/tree/ef3f1632c6c5c836b70e0afaefe090e8dbfd92bb
 Only selected headwords and entry identifiers were retained. Pinyin readings
-and register weights were derived for Duet. This adaptation is offered
+and register weights were derived for Seam. This adaptation is offered
 under CC BY-SA 4.0. The original notices and data license are included below.
 
 Noun tags from Jieba 0.42.1 by Sun Junyi (MIT) are used in the Pinyin index.

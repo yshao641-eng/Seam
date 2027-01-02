@@ -1,4 +1,4 @@
-"""Regenerate the fallback dictionary from the Duet 2 data pipeline."""
+"""Regenerate the fallback dictionary from the early data pipeline."""
 import gzip
 from wordfreq import top_n_list
 from pypinyin import lazy_pinyin

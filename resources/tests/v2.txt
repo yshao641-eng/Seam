@@ -38,7 +38,7 @@ jintian wo hen mang|今天我很忙
 can you help me|can you help me
 what are you doing|what are you doing
 see you tomorrow|see you tomorrow
-wodemingzishi hardy, jinnianwoshiliusuile|我的名字是 hardy, 今年我十六岁了
+wodemingzishi morgan, jinnianwoshiliusuile|我的名字是 morgan, 今年我十六岁了
 jinnianwoshiliusuile|今年我十六岁了
 wojinnianshiliusuile|我今年十六岁了
 jinnianwoshijiusuile|今年我十九岁了

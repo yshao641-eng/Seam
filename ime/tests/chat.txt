@@ -85,7 +85,7 @@ you shenme|有什么
 wo you yige wenti|我有一个问题
 spoken english rushi|spoken english rushi
 # Pinyin with spaces, title-case phrases and English names
-nihao, wo de ming zi shi Hardy, jin nian wo shi liu sui le|你好, 我的名字是 Hardy, 今年我十六岁了
+nihao, wo de ming zi shi Morgan, jin nian wo shi liu sui le|你好, 我的名字是 Morgan, 今年我十六岁了
 zhen de ma|真的吗
 xie xie ni|谢谢你
 zen me ban|怎么办
@@ -104,7 +104,7 @@ Wo ai ni|我爱你
 Ni hao|你好
 Nihao, how are you?|你好, how are you?
 Woxiangdayumaoqiule|我想打羽毛球了
-Beijing Shanghai Hardy James|Beijing Shanghai Hardy James
+Beijing Shanghai Morgan James|Beijing Shanghai Morgan James
 I like AI and ChatGPT|I like AI and ChatGPT
 my email is nihao@example.com|my email is nihao@example.com
 nihao.github.io|nihao.github.io

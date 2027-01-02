@@ -108,3 +108,23 @@ zundujiadu	尊嘟假嘟	3
 zunduma	尊嘟吗	2
 taichouxiang	太抽象	2
 shangtou	上头	1
+# Level 4 marks a technical term of at least three characters, including
+# when surrounded by other words. Keep 曲子 on its own available for music.
+quzikuang	取字框	4
+quzichuangkou	取字窗口	4
+quzimianban	取字面板	4
+xuanzikuang	选字框	4
+xuancikuang	选词框	4
+houxuankuang	候选框	4
+houxuancikuang	候选词框	4
+houxuanci	候选词	2
+shurukuang	输入框	2
+xuanzichuangkou	选字窗口	4
+gongnengjian	功能键	2
+konggejian	空格键	4
+huichejian	回车键	4
+gaiyigezi	改一个字	2
+dangezi	单个字	2
+shanchujian	删除键	2
+tuigejian	退格键	2
+xiugaipinxie	修改拼写	2

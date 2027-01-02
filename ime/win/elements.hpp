@@ -2,7 +2,7 @@
 #include "tsf.hpp"
 #include "engine.hpp"
 
-namespace duet::win {
+namespace seam::win {
 // These vtables follow msctf.h from the Windows SDK. Several MinGW versions
 // declare the base UIElement interfaces but omit these three derived types.
 inline constexpr GUID LayoutSinkId{0x2af2d06a,0xdd5b,0x4927,{0xa0,0xb4,0x54,0xf1,0x9c,0x91,0xfa,0xde}};
@@ -43,7 +43,7 @@ class CandidateList final: public ListBehavior,Tracked {
     bool visible=false;
 public:
     CandidateList(ListHost *h,ITfContext *ctx,const Choice& choice,UINT index);
-    DUET_REFS
+    SEAM_REFS
     void close();
     void select(UINT index){current=index;updated=0x24;}
     void shown(bool b){visible=b;}

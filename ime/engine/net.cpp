@@ -1,5 +1,5 @@
 // Native runner for the same variable-length msime 8M Transformer used in
-// Duet 3. A row in each SIMD block contains four interleaved dot products.
+// Seam. A row in each SIMD block contains four interleaved dot products.
 #include "net.hpp"
 #if defined(__aarch64__) || defined(_M_ARM64)
 #include <arm_neon.h>
@@ -7,7 +7,7 @@
 #include <emmintrin.h>
 #endif
 
-namespace duet {
+namespace seam {
 Network::Network(Bytes image):data(image),ids(reinterpret_cast<const uint16_t*>(data+pack::tokens)) {
     characterScale=*floats(pack::charactersScale);
     positionScale=*floats(pack::positionsScale);

@@ -1,9 +1,9 @@
-"""Build the read-only, shareable native prediction tables from Duet 3's assets."""
+"""Build the read-only, shareable native prediction tables from Seam's assets."""
 from array import array
 from pathlib import Path
 import hashlib, gzip, io, json, math, re, struct, sys
 HERE=Path(__file__).resolve().parent
-BASE=HERE.parent/'duet3'
+BASE=HERE.parent/'resources'
 ASSETS=BASE/'assets'
 SOURCE=BASE/'src'
 
@@ -56,7 +56,7 @@ def sense_table(semantic,count,width,header,segment):
 def build(out):
     out.mkdir(exist_ok=True,parents=True)
     data=io.BytesIO()
-    header=['#pragma once','#include <stdint.h>','namespace duet { namespace pack {']
+    header=['#pragma once','#include <stdint.h>','namespace seam { namespace pack {']
     def constant(name,n):header.append('constexpr uint32_t %s = %du;'%(name,n))
     def segment(name,raw):
         data.write(b'\0'*(-data.tell()%64))
@@ -72,7 +72,7 @@ def build(out):
             content.extend(key.encode()+b'\0'+item.encode()+b'\0')
         segment(name,payload(offsets))
         segment(name+'Data',content)
-    data.write(b'Duet TSF\x04\x00')
+    data.write(b'Seam TSF\x04\x00')
     # Pinyin syllable lookup is computed once at build time instead of at
     # activation in every application. Collision checks still use full keys.
     lex=gzip.decompress((ASSETS/'lexicon.gz').read_bytes())
@@ -123,6 +123,7 @@ def build(out):
         if not row or row.startswith('#'):continue
         key,word,level=row.split()
         assert key.isalpha() and key.isascii() and key.islower()
+        assert level in ('1','2','3','4') and (level!='4' or len(word)>=3)
         extra.setdefault(key,{})[word]=int(level)
     strings('informal',{k:' '.join(str(n)+w for w,n in v.items()) for k,v in extra.items()})
     # The lower-cost fallback and English priority are separate from the neural lexicon.
@@ -207,7 +208,7 @@ def build(out):
     digest=hashlib.sha256(data.getbuffer()).digest()
     constant('size',data.tell())
     header+=['constexpr unsigned char digest[32]={'+','.join(map(str,digest))+'};','}}']
-    (out/'Duet.dat').write_bytes(data.getbuffer())
+    (out/'Seam.dat').write_bytes(data.getbuffer())
     (out/'pack.h').write_text('\n'.join(header)+'\n',encoding='ascii')
     print(meta['words'],'word records,',len(extra),'informal spellings,',len(english),'English terms,',data.tell(),'bytes',flush=True)
 if __name__=='__main__':build(Path(sys.argv[1]) if len(sys.argv)>1 else HERE/'dist')

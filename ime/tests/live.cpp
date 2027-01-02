@@ -4,7 +4,7 @@
 #include "stubs.hpp"
 #include <algorithm>
 #include <iostream>
-using namespace duet::win;
+using namespace seam::win;
 using std::wstring;
 struct TestStore final:mock::StubITextStoreACP,ITfContextOwnerCompositionSink {
     ULONG refs=1;
@@ -22,7 +22,7 @@ struct TestStore final:mock::StubITextStoreACP,ITfContextOwnerCompositionSink {
         else return E_NOINTERFACE;
         AddRef();return S_OK;
     }
-    DUET_REFS
+    SEAM_REFS
     HRESULT STDMETHODCALLTYPE OnStartComposition(ITfCompositionView*,BOOL *allow)override{
         *allow=TRUE;starts++;return S_OK;
     }
@@ -172,7 +172,7 @@ int wmain(int argc,WCHAR **argv){
     if(!get)return 4;
     Ptr<IClassFactory> factory;CHECKED(get(ServiceId,IID_IClassFactory,factory.address()));
     Ptr<ProcessorEx> keyboard;CHECKED(factory->CreateInstance(nullptr,ProcessorExId,keyboard.address()));
-    auto window=CreateWindowExW(0,L"STATIC",L"Duet TSF test",WS_OVERLAPPEDWINDOW,
+    auto window=CreateWindowExW(0,L"STATIC",L"Seam TSF test",WS_OVERLAPPEDWINDOW,
                                   100,100,720,400,nullptr,nullptr,GetModuleHandleW(nullptr),nullptr);
     ShowWindow(window,SW_SHOW);SetForegroundWindow(window);SetFocus(window);pump(15);
     int status=check(keyboard.get(),window);

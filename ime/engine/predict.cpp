@@ -1,8 +1,11 @@
 #include "predict.hpp"
 #include <limits>
-namespace duet {
+namespace seam {
 namespace {
 constexpr double Inf=std::numeric_limits<double>::infinity();
+// Levels 1–3 in the supplemental dictionary are conversational phrases.
+// A technical term (4) is also useful in the middle of a sentence.
+constexpr int Term=4;
 inline void order(Beam &v){
     std::stable_sort(v.begin(),v.end(),[](const auto& a,const auto& b){return a.score>b.score;});
 }
@@ -43,6 +46,12 @@ const vector<Word>& Predictor::lookup(const string &key) {
     if(key.empty())return empty;
     auto it=entries.find(key);
     if(it!=entries.end())return it->second;
+    auto words=dictionaryWords(table,key);
+    if(words.empty())return empty;
+    return entries.emplace(key,std::move(words)).first->second;
+}
+vector<Word> dictionaryWords(const Dictionary& table,const string& key){
+    if(key.empty())return {};
     const auto heads=reinterpret_cast<const uint32_t*>(table.data+pack::heads);
     const auto data=reinterpret_cast<const uint16_t*>(table.data+pack::records);
     const auto pairs=table.data+pack::pairs;
@@ -67,8 +76,7 @@ const vector<Word>& Predictor::lookup(const string &key) {
         index=(index+1)&mask;
     }
     auto extra=table.informal(key);
-    if(!p&&extra.empty())return empty;
-    auto &list=entries[key];
+    vector<Word> list;
     if(p){
         uint16_t bits;
         do{
@@ -95,9 +103,9 @@ const vector<Word>& Predictor::lookup(const string &key) {
                 found->chat=level;
                 // A verbatim conversational spelling must stay in the beam
                 // even when it is rare in the general-purpose dictionary.
-                if(level==3)found->frequency=std::max(found->frequency,9.1);
+                if(level>=3)found->frequency=std::max(found->frequency,9.1);
             }
-            else list.push_back({word,level==3?9.1:level==2?7.3:5.3,0,level,false});
+            else list.push_back({word,level>=3?9.1:level==2?7.3:5.3,0,level,false});
         }
         std::stable_sort(list.begin(),list.end(),[](const Word &a,const Word &b){
             if((a.priority>0)!=(b.priority>0))return a.priority>b.priority;
@@ -253,7 +261,8 @@ Beam Predictor::paths(const string &key,int limit) {
                     bool unique=r.chat>=2&&rows.size()==1&&r.text.size()>=3;
                     // Strong chat evidence is limited to an utterance ending.
                     // The same sound in a longer noun (e.g. 太平洋) stays eligible.
-                    double chat=terminal&&r.chat==3?(r.text.size()>=3?9.7:6.9):
+                    double chat=r.chat==Term?(terminal?9.7:7.3):
+                        terminal&&r.chat==3?(r.text.size()>=3?9.7:6.9):
                         full&&unique?9.7:terminal&&unique?7.3:
                         terminal&&r.chat==1&&!r.priority?5.1:
                         terminal?(r.text.size()>=3?3.6:1.85):0;
@@ -261,7 +270,11 @@ Beam Predictor::paths(const string &key,int limit) {
                         std::any_of(rows.begin(),rows.end(),[](const auto &x){return !x.chat;});
                     Hypothesis item;
                     item.text=r.text+tail.text;item.cost=total;item.priority=r.priority+tail.priority;
-                    item.chat=(chat?std::max(tail.chat,chat):tail.chat)-(ambiguous?1.1:0.);
+                    // A matching noun should not erase evidence for the
+                    // rest of the clause (单个字 vs a repaired 三个字).
+                    // Bound any compound bonus even with repeated terms.
+                    if(r.chat==Term)item.chat=std::min(12.,chat+tail.chat);
+                    else item.chat=(chat?std::max(tail.chat,chat):tail.chat)-(ambiguous?1.1:0.);
                     item.nouns=(tail.nouns<<std::min<size_t>(r.text.size(),63))|uint64_t(r.noun);
                     pool.push_back(std::move(item));
                 }
@@ -327,9 +340,85 @@ double Predictor::nounBias(const Hypothesis& h,const wstring& context)const{
     if(ends(h.text,L"吗")&&(h.text.find(L"可以")!=wstring::npos||h.text.find(L"能")!=wstring::npos||
                              h.text.find(L"愿意")!=wstring::npos||h.text.find(L"你好")!=wstring::npos||
                              h.text.find(L"您好")!=wstring::npos))bonus+=1.85;
+    // Standalone 好嘛 can be a casual request. A greeting generally
+    // takes 吗, and a contact field uses 号码. Leave 干嘛 alone.
+    if(endsAny(h.text,{L"好吗",L"号码"})){
+        auto lead=prefix+h.text.substr(0,h.text.size()-2);
+        if(ends(h.text,L"好吗")&&endsAny(lead,{L"你",L"您",L"你们",L"大家",L"他",L"她",
+                L"最近",L"今天",L"现在",L"身体",L"还",L"一切",L"过得"}))bonus+=3.6;
+        if(ends(h.text,L"号码")&&endsAny(lead,{L"电话",L"手机",L"联系",L"证件",L"身份证",
+                L"车牌",L"座机",L"我的",L"你的",L"他的",L"她的",L"您的"}))bonus+=3.;
+    }
     return bonus;
 }
-void Predictor::score(Beam& pool,const wstring& context) {
+string Predictor::quickRepair(const string& key){
+    if(key.size()<8||key.size()>48||!std::all_of(key.begin(),key.end(),lower)||pronounceable(key))
+        return {};
+    // A single invalid syllable can prevent any full reading. Use one
+    // edit only, and never run the full neural search on the editor thread.
+    // A duplicated key is a stronger explanation than inserting another
+    // vowel to create an extra syllable. Require the entire phrase to fit.
+    for(size_t i=1;i<key.size();++i){
+        if(key[i]!=key[i-1]||(i>1&&key[i]==key[i-2]))continue;
+        auto shorter=key.substr(0,i)+key.substr(i+1);
+        if(!pronounceable(shorter))continue;
+        auto trial=paths(shorter,1);
+        if(!trial.empty()&&trial[0].text.size()>=3&&trial[0].cost<=trial[0].text.size()*7.0)
+            return shorter;
+    }
+    string best;
+    double cost=Inf;
+    int examined=0;
+    for(auto& edit:variants(key,false,true)){
+        if(++examined>32)break;
+        auto exact=paths(edit.first,1);
+        if(exact.empty())continue;
+        const auto& h=exact.front();
+        if(h.text.size()<3||h.cost>h.text.size()*7.7)continue;
+        double price=h.cost-3.*h.text.size()+1.4*edit.second;
+        if(price<cost){cost=price;best=edit.first;}
+    }
+    return best;
+}
+Beam Predictor::lexical(const string& key,const wstring& context,const Nearby *nearby){
+    if(key.size()<4||key.size()>64||!std::all_of(key.begin(),key.end(),lower))return {};
+    auto candidates=paths(key,24);
+    // Space can arrive before inference completes. Evaluate the same
+    // aligned words and pronouns in this smaller beam, including a reading
+    // missing from its first 24 paths, without starting another model pass.
+    scoreLexical(candidates,context);
+    applyTopics(key,candidates,context,nearby,Ranking::Lexical);
+    applyReference(candidates,context,nearby,Ranking::Lexical);
+    return candidates;
+}
+void Predictor::scoreLexical(Beam& candidates,const wstring& context){
+    for(auto& h:candidates){
+        // Without the Transformer, give word frequencies and grammatical
+        // roles more weight. Still compare whole readings before choosing
+        // a boundary, including a possible subject, verb and object.
+        double score=-.85*h.cost+.55*h.priority+h.chat+1.6*nounBias(h,context)
+                     +meanings.sentence(h.text,context);
+        // A pronoun makes a following action more likely in a relative
+        // clause or a request. Keep time expressions such as 刚才 intact.
+        for(size_t i=1;i+1<h.text.size();i++){
+            if(!contains(wstring_view(L"我你您他她们谁"),h.text[i-1]))continue;
+            // 得 can also belong to an established verb such as 记得.
+            if(h.text[i+1]==L'得'&&(meanings.tag(wstring_view(h.text).substr(i,2))&2))score+=2;
+            if(!contains(wstring_view(L"猜说听读写做学想找选点买卖带寄送教画拍看唱讲吃喝穿用打问答发给"),h.text[i]))continue;
+            auto after=wstring_view(h.text).substr(i+1);
+            if(after.substr(0,2)==L"一下")score+=2;
+            if(after[0]!=L'的'&&after[0]!=L'得')continue;
+            const auto complement=after.substr(1);
+            bool degree=complement==L"对"||complement==L"对了"||complement==L"不对"||complement==L"不错"||
+                        complement==L"很好"||complement==L"真好"||complement==L"很快"||complement==L"很慢";
+            if(after[0]==(degree?L'得':L'的'))score+=4.5;
+        }
+        h.score=score;
+    }
+    order(candidates);
+}
+void Predictor::score(Beam& pool,const wstring& context,Ranking mode) {
+    if(mode==Ranking::Lexical)return scoreLexical(pool,context);
     vector<wstring> strings;strings.reserve(pool.size());
     for(const auto &h:pool)strings.push_back(h.text);
     auto values=lm.totals(context,strings);
@@ -429,7 +518,7 @@ double relation(wstring_view left,wstring_view word,wstring_view right) {
     return 0;
 }
 }
-void Predictor::applyTopics(const string& key,Beam& ranked,const wstring& context,const Nearby* nearby){
+void Predictor::applyTopics(const string& key,Beam& ranked,const wstring& context,const Nearby* nearby,Ranking mode){
     if(ranked.empty()||key.size()<4||key.size()>60||!ranked.front().corrected.empty())return;
     auto best=ranked.front().text;
     if(best.size()<2||best.size()>24)return;
@@ -438,6 +527,15 @@ void Predictor::applyTopics(const string& key,Beam& ranked,const wstring& contex
     struct Match {const Word *word;double here,prior,recent;};
     struct Span {size_t start=0,len=0;double score=0;vector<Match> readings;};
     vector<Span> spans;
+    // When several ambiguous words were just mentioned, the matching
+    // combination may never have appeared as a whole in the beam. Reuse
+    // the existing short context. This also works for names absent from
+    // the semantic index. A lone match cannot force a whole phrase.
+    constexpr size_t recallLimit=12;
+    const bool recall=nearby&&best.size()>=4&&best.size()<=recallLimit&&
+        (!nearby->priorClause.empty()||!nearby->immediate.empty());
+    struct Chain {wstring text;int words=0;};
+    std::array<Chain,recallLimit+1> chains{};
     // A topic match can straddle a numerical expression. In 我十六岁,
     // for example, the preceding subject is not an invitation to replace
     // 我十 with 我是. Protect the entire number attached to its unit.
@@ -493,11 +591,33 @@ void Predictor::applyTopics(const string& key,Beam& ranked,const wstring& contex
                 span.readings.push_back({&w,here,prior,recent});
             }
             if(span.readings.size()<2)continue;
+            if(recall&&(end==best.size()||chains[end].words)&&len<best.size()&&
+               !governedBy(lead)&&strongest<6.4){
+                const Word* mentioned=nullptr;
+                for(const auto& m:span.readings){
+                    auto& text=m.word->text;
+                    if(nearby->priorClause.find(text)==wstring::npos&&
+                       nearby->immediate.find(text)==wstring::npos)continue;
+                    if(mentioned){mentioned=nullptr;break;}
+                    mentioned=m.word;
+                }
+                if(mentioned&&chains[end].words<3)
+                    chains[start]={mentioned->text+chains[end].text,chains[end].words+1};
+            }
             // Topic matching outside the curated senses requires real
             // evidence in the preceding document. Similarity between two
             // portions of a single tentative reading is not enough.
             if(!specialized){
                 if(!nearby||nearby->terms.empty())continue;
+                // If the latest clause already supplies both neighbors,
+                // an unrelated older topic is weak evidence for inserting
+                // a noun between them. Keep the sentence reading unless
+                // the intervening word also has support in the new topic.
+                const auto& clause=nearby->priorClause;
+                if(last<6.4&&start>=2&&end+2<=best.size()&&!clause.empty()){
+                    auto left=clause.find(best.substr(start-2,2));
+                    if(left!=wstring::npos&&clause.find(best.substr(end,2),left+2)!=wstring::npos)continue;
+                }
                 for(auto &m:span.readings)m.here=0;
                 strongest=0;
             }
@@ -522,7 +642,8 @@ void Predictor::applyTopics(const string& key,Beam& ranked,const wstring& contex
     for(const auto& span:spans){
         auto mask=((1u<<span.len)-1)<<span.start;
         if(mask&used)continue;
-        if(lm.stale()||!remaining||!ranked.front().corrected.empty())return;
+        if(lm.stale()||!ranked.front().corrected.empty())return;
+        if(!remaining)break;
         best=ranked.front().text;
         if(best.size()+1!=cuts.size()||alignment(table,key,best)!=cuts)return;
         auto prefix=best.substr(0,span.start),suffix=best.substr(span.start+span.len);
@@ -540,7 +661,7 @@ void Predictor::applyTopics(const string& key,Beam& ranked,const wstring& contex
                 extra.push_back(std::move(h));
             }
         }
-        score(extra,context);
+        score(extra,context,mode);
         for(auto &h:extra)ranked.push_back(std::move(h));
         for(auto& h:ranked){
             if(!h.corrected.empty())continue;
@@ -561,8 +682,25 @@ void Predictor::applyTopics(const string& key,Beam& ranked,const wstring& contex
         }
         order(ranked);used|=mask;remaining--;
     }
+    auto& chain=chains[0];
+    if(chain.words<2||ranked.front().text==chain.text||lm.stale()||!ranked.front().corrected.empty()||
+       alignment(table,key,chain.text)!=cuts)return;
+    auto hit=std::find_if(ranked.begin(),ranked.end(),[&](const auto& h){return h.text==chain.text;});
+    if(hit!=ranked.end()&&!hit->corrected.empty())return;
+    if(hit==ranked.end()){
+        Hypothesis candidate;
+        candidate.cost=ranked.front().cost;
+        candidate.text=std::move(chain.text);
+        Beam extra{std::move(candidate)};
+        score(extra,context,mode);
+        ranked.push_back(std::move(extra.front()));
+        hit=ranked.end()-1;
+    }
+    ranked.front().alternative=true;
+    hit->score=ranked.front().score+4.;
+    order(ranked);
 }
-void Predictor::applyReference(Beam& ranked,const wstring& context,const Nearby* nearby){
+void Predictor::applyReference(Beam& ranked,const wstring& context,const Nearby* nearby,Ranking mode){
     if(ranked.empty()||!ranked.front().corrected.empty())return;
     const auto& first=ranked.front();
     auto wanted=nearby?nearby->referent:wchar_t{};
@@ -593,7 +731,7 @@ void Predictor::applyReference(Beam& ranked,const wstring& context,const Nearby*
     if(hit==ranked.end()){
         Hypothesis candidate=first;candidate.text=text;
         Beam extra{std::move(candidate)};
-        score(extra,context);
+        score(extra,context,mode);
         ranked.push_back(std::move(extra.front()));
         hit=ranked.end()-1;
     }
@@ -690,7 +828,7 @@ Beam Predictor::predict(const string& key,const wstring& context,const wstring &
             order(ranked);break;
         }
     }
-    if(has)applyTopics(key,ranked,context,nearby);
+    if(has)applyTopics(key,ranked,context,nearby,Ranking::Neural);
     if(ranked.size()<=1)return ranked;
     if(!right.empty()||ranked[0].score-ranked[1].score<4.8){
         vector<wstring> strings;
@@ -736,7 +874,7 @@ Beam Predictor::predict(const string& key,const wstring& context,const wstring &
         }
         order(ranked);
     }
-    if(!lm.stale())applyReference(ranked,context,nearby);
+    if(!lm.stale())applyReference(ranked,context,nearby,Ranking::Neural);
     if(has&&!ranked[0].corrected.empty()){
         auto original=std::find_if(ranked.begin(),ranked.end(),[&](const auto& x){return x.text==literal.text;});
         if(original!=ranked.end()&&ranked[0].score-original->score<.25){original->score=ranked[0].score+.001;order(ranked);}

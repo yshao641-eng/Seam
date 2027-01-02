@@ -1,17 +1,17 @@
 #include "tsf.hpp"
-namespace duet::win {
+namespace seam::win {
 namespace {
 class Underline final: public ITfDisplayAttributeInfo,Tracked {
     TF_DISPLAYATTRIBUTE attr{};
 public:
     Underline(){Reset();}
-    DUET_SINGLE(ITfDisplayAttributeInfo)
+    SEAM_SINGLE(ITfDisplayAttributeInfo)
     HRESULT STDMETHODCALLTYPE GetGUID(GUID* guid)override{
         if(!guid)return E_POINTER;*guid=AttributeId;return S_OK;
     }
     HRESULT STDMETHODCALLTYPE GetDescription(BSTR* p)override{
         if(!p)return E_POINTER;
-        *p=SysAllocString(L"Duet composition");return *p?S_OK:E_OUTOFMEMORY;
+        *p=SysAllocString(L"Seam composition");return *p?S_OK:E_OUTOFMEMORY;
     }
     HRESULT STDMETHODCALLTYPE GetAttributeInfo(TF_DISPLAYATTRIBUTE* out)override{
         if(!out)return E_POINTER;*out=attr;return S_OK;
@@ -28,7 +28,7 @@ class Enumerator final:public IEnumTfDisplayAttributeInfo,Tracked {
     bool used=false;
 public:
     explicit Enumerator(bool end=false):used(end){}
-    DUET_SINGLE(IEnumTfDisplayAttributeInfo)
+    SEAM_SINGLE(IEnumTfDisplayAttributeInfo)
     HRESULT STDMETHODCALLTYPE Clone(IEnumTfDisplayAttributeInfo** dest)override{
         if(!dest)return E_POINTER;
         *dest=new(std::nothrow) Enumerator(used);

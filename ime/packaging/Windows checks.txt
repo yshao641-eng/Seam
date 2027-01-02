@@ -1,0 +1,62 @@
+Seam 4.1 beta 4    •    Optional Windows checks
+
+Use these tools only if you want to check an installed copy of Seam.
+The keyboard works without them. Like the beta, these files are unsigned.
+
+1. Install Seam 4.1 beta 4 and restart the writing app.
+2. Extract the entire ZIP to its own folder. Turn Caps Lock off and release
+   any modifier keys. Use a regular Windows desktop session.
+3. Double-click Check Seam.cmd. You do not need administrator permissions.
+   Leave the keyboard and mouse idle while the test window is open.
+   The result stays visible until you press a key.
+
+Registration checks the native COM class and Chinese language profile.
+If you see "Enabled for user: no", add Seam under Chinese (Simplified,
+China) → Language options → Keyboards, then select it with Win + Space.
+
+Editor runs fixed typing examples in a test window, including a physical
+space after Chinese, an address bar, a single Ctrl tap, short Pinyin,
+confirmation with Shift, word correction with Space and range edits.
+It isolates its settings using a temporary registry key.
+
+Composition tries the actual Windows Text Services Framework in a private
+test document. A result of 77 means a required interface was unavailable.
+All three results should be 0 on a supported Windows desktop.
+
+The checks leave your installed keyboard, saved entries and settings in
+place. They do not read another application's text or send keystrokes to
+it. No report is uploaded. There is no need to share any personal text.
+
+For a separate manual check, try nihao woaini in a blank Notepad window.
+Look for 你好 我爱你. Try a, le, quzikuang and xi'an separately. Look for
+啊, 了, 取字框 and 西安. Tap Shift to confirm. Check for no extra space.
+Try shade, tap Ctrl, then press ↓ and Space. Look for 啥的. Select 二零零零年龄是零分, tap Ctrl, drag over
+龄是, press Space on 零时 and tap Ctrl. Check for 二零零零年零时零分.
+In a normal Firefox window, press Ctrl + L,
+type nihao and wait for 你好. Continue with .com and look for nihao.com.
+Press Esc instead of submitting the address. Some private windows
+or custom controls may block input methods.
+
+You can delete this extracted folder after testing.
+
+Seam 4.1 beta 4    •    Windows 可选检测工具
+
+此工具用于检查已安装的 Seam，日常打字无需打开。测试程序与安装包均未签名。
+安装后请先解压整个压缩包。关闭大写锁定，松开组合键，双击 Check Seam.cmd。
+不需要管理员权限。检测过程中请暂时不要使用键盘和鼠标。
+
+Registration 检查当前系统架构的输入法注册状态。如果看到 Enabled for user: no，
+请在“中文（简体，中国）→ 语言选项 → 键盘”中添加 Seam，再按 Win + 空格选中。
+Editor 在模拟编辑器中测试混输、空格、地址栏、轻按 Shift、拖选改字和人名纠正。
+Composition 用 Windows 文本服务在独立测试文档中验证输入流程。
+正常情况下三项均为 0。若最后一项为 77，表示当前环境缺少所需接口，无法验证。
+
+程序使用预设样例，不读取其他应用的文字，不向其他应用发送按键，也不会上传报告。
+测试不更改已保存的名字和设置。检测完成后可以删除解压的文件夹。
+
+实测时，可在记事本输入 nihao woaini，确认显示“你好 我爱你”。
+轻按 Shift，确认提示框消失，光标前没有多余空格。输入 shade 后依次轻按
+Ctrl、↓ 和空格，确认输出“啥的”。再试着选中“二零零零年龄是零分”，
+轻按 Ctrl，拖选“龄是”，按空格选中“零时”，再轻按 Shift 确认。
+在 Firefox 普通窗口中按 Ctrl + L，输入 nihao，等显示“你好”后再输入 .com，
+确认恢复为 nihao.com。按 Esc 即可退出，不需要访问该网址。

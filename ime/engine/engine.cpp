@@ -1,5 +1,7 @@
 #include "engine.hpp"
-namespace duet {
+#include "runs.hpp"
+#include "forms.hpp"
+namespace seam {
 namespace {
 constexpr string_view singles="wo ni hao shi xiexie nihao zai xiang chi yao qu hui";
 constexpr string_view familiar="mai mang bang ting zhe yi bei ye jin tian zuo ming mei guo dian he fan gan shui ren ying wen zhong kai xin xue xi wo ni ta ma ba ne de le zai hai bu hao shi xiang chi yao qu you shei hen hui neng jian ai xie ge wan kan shen me jia shang xia da na zhen zen bie guan ba lai dou jiao liu nian sui dian zhi lei gao jin qun ya shuo";
@@ -16,14 +18,19 @@ void History::consume(const Dictionary& table,wstring_view token,bool separated)
     previous=asciiWord(ascii)?fold(ascii):string{};
     if(!previous.empty()){
         englishRun=std::min(englishRun+1,4);
-        if(previous!="of"||cue.empty()||!contains(wstring_view(L"瓶杯份盘碗盒包袋"),cue.back()))cue+=table.cue(token);
+        // Provide the Han ranker with a category for an English app name
+        // in either spaced or continuous input. Preserve the visible name.
+        if(oneOf(previous,browserNames)&&(previous=="firefox"||upper(ascii.front())||
+            endsAny(cue,{L"用",L"在",L"打开",L"切到"})))cue+=L"浏览器";
+        else if(oneOf(previous,"google yahoo baidu"))cue+=L"搜索引擎";
+        else if(previous!="of"||cue.empty()||!contains(wstring_view(L"瓶杯份盘碗盒包袋"),cue.back()))cue+=table.cue(token);
     }else{
         englishRun=0;
         if(token.size()==1&&contains(wstring_view(L".!?\n。！？;；"),token[0]))cue.clear();
         else if(!ascii.empty()&&allDigits(ascii))cue+=token;
         else if(ascii.empty())for(auto c:token)if(han(c))cue+=c;
     }
-    cue=recent(cue,32);gap=separated&&han(token.back());
+    cue=recent(cue,32);gap=separated&&han(token.back());spaceWritten=false;
 }
 void Choice::offer(const wstring& word){
     if(word.empty()||word==text||options.size()>=7||std::find(options.begin(),options.end(),word)!=options.end())return;
@@ -106,6 +113,13 @@ Choice Engine::chinese(const string &key,const History &h,const string &next,boo
     }
     if(!automatic&&!typo&&(best.size()<2||!plausible))return result;
     result.text=best;
+    // 要打…这个字 and 打…这个名字 refer to typing. Keep the
+    // name itself ambiguous, even if it was rare in training.
+    if(!fixed&&endsAny(result.text,{L"这个字",L"这几个字",L"这两个字",L"这个名字",L"这个词"})){
+        size_t at=result.text.rfind(L'大');
+        if(at!=wstring::npos&&at+1<result.text.size()&&endsAny(wstring_view(result.text).substr(0,at),
+           {L"想要",L"我想",L"我要",L"应该",L"如何",L"怎么"}))result.text[at]=L'打';
+    }
     // A weak, isolated two-character reading assembled from unrelated
     // syllables is often a name. Still offer the reading for selection.
     if(!force&&h.cue.empty()&&best.size()==2&&quality< -6.15&&!top.chat&&!top.priority&&
@@ -168,6 +182,14 @@ Choice Engine::chinese(const string &key,const History &h,const string &next,boo
     if(basic.cost<=14)result.offer(basic.value);
     result.weakReading=!force&&!top.chat&&!top.priority&&direct.empty()&&
                        (quality< -4.25||fixed||best.find(L"呃")!=wstring::npos||best.find(L"嗯")!=wstring::npos);
+    if(!h.previous.empty()&&oneOf(key,"dazi lidazi limiandazi shangdazi")&&
+       (oneOf(h.previous,typingContext)||oneOf(h.previous,browserNames)||key!="dazi")&&
+       endsAny(result.text,{L"大字",L"搭子",L"打子",L"立打字"})){
+        auto word=result.text;
+        word.replace(word.size()-2,2,L"打字");
+        if(ends(word,L"立打字"))word[word.size()-3]=L'里';
+        result.choose(std::move(word));
+    }
     return result;
 }
 
@@ -201,8 +223,13 @@ Choice Engine::inlineText(const string &token,const History &h){
 }
 Choice Engine::word(const string &raw,const History& h,const string &next,const string &after) {
     Choice result;result.text=widen(raw);
-    if(raw.empty()||raw.size()>96)return result;
-    if(auto form=contraction(raw,h.previous,next,after);!form.empty()){
+    if(raw.empty()||raw.size()>192)return result;
+    if(raw.size()>=5){
+        auto mixed=embedded(raw,h,next);
+        if(!mixed.text.empty())return mixed;
+    }
+    if(raw.size()>64&&allLower(raw))return longPhrase(raw,h);
+    if(auto form=contraction(dict,raw,h.previous,next,after);!form.empty()){
         result.text=widen(form);result.corrected=form;
         return result;
     }
@@ -234,10 +261,32 @@ Choice Engine::word(const string &raw,const History& h,const string &next,const 
         for(const auto &v:values)result.offer(utf8(v));
         return result;
     }
-    return chinese(raw,h,next,false);
+    // Preserve a long, unknown Latin island between two distinct Pinyin
+    // phrases. The language model otherwise tries to turn e.g. "xxxx"
+    // into several unrelated characters, or leaves the whole line raw.
+    if(raw.size()>=15&&raw.size()<=64&&!dict.rank(raw)&&!predictor.pronounceable(raw)){
+        auto parts=partition(dict,raw,true);
+        for(size_t i=1;i+1<parts.size();++i){
+            if(parts[i].script==Script::Unknown&&
+               (parts[i].raw.size()>=6||(parts[i].raw.size()>=3&&
+                parts[i].raw.find_first_not_of(parts[i].raw[0])==string::npos))&&
+               parts[i-1].script==Script::Pinyin&&parts[i-1].raw.size()>=5&&
+               parts[i+1].script==Script::Pinyin&&parts[i+1].raw.size()>=5){
+                auto recovered=longPhrase(raw,h);
+                if(recovered.text!=result.text)return recovered;
+                break;
+            }
+        }
+    }
+    auto reading=chinese(raw,h,next,false);
+    if(reading.text==widen(raw)&&raw.size()>18&&!predictor.stale()&&!dict.rank(raw)){
+        auto recovered=longPhrase(raw,h);
+        if(recovered.text!=reading.text)return recovered;
+    }
+    return reading;
 }
 wstring Engine::literal(const string &raw,const History& h) {
-    return (h.gap?L" ":L"")+widen(raw);
+    return (h.gap&&!h.spaceWritten?L" ":L"")+widen(raw);
 }
 History Engine::accept(const Dictionary& table,const History &h,const wstring &value,bool space){
     History next=h;
@@ -254,38 +303,6 @@ History Engine::accept(const Dictionary& table,const History &h,const wstring &v
 Choice Engine::suggest(const string &raw,const History& initial){
     Choice out;
     if(raw.empty()||raw.size()>192){out.text=literal(raw,initial);return out;}
-    if(raw.size()>64&&allLower(raw)){
-        // Split only at word boundaries on the lowest-cost full path.
-        // Each new window sees the accepted Chinese from the previous one.
-        vector<double> costs(raw.size()+1,1e9);vector<size_t> back(raw.size()+1);
-        costs[0]=0;
-        for(size_t i=0;i<raw.size();i++)if(costs[i]<1e9){
-            for(size_t j=i+1;j<=raw.size()&&j<=i+32;j++){
-                const auto &entries=predictor.lookup(raw.substr(i,j-i));
-                if(entries.empty())continue;
-                double next=costs[i]+20-entries[0].frequency;
-                if(next<costs[j]){costs[j]=next;back[j]=i;}
-            }
-        }
-        if(costs.back()<1e9){
-            vector<size_t> cuts;
-            for(size_t i=raw.size();i>0;i=back[i])cuts.push_back(i);
-            std::reverse(cuts.begin(),cuts.end());
-            History context=initial;
-            size_t start=0;
-            for(auto end:cuts){
-                if(predictor.stale())return {};
-                if(end!=raw.size()&&(end-start<30||raw.size()-end<16))continue;
-                auto part=chinese(raw.substr(start,end-start),context,"",true);
-                if(part.text.empty()){out.text=literal(raw,initial);return out;}
-                out.text+=part.text;
-                context=accept(dict,context,part.text,false);
-                start=end;
-            }
-            out.offer(literal(raw,initial));
-            return out;
-        }
-    }
     auto words=split(raw);
     if(words.empty()){out.text=widen(raw);return out;}
     // Auto-capitalization is common at the beginning of a message. Preserve
@@ -335,6 +352,7 @@ Choice Engine::suggest(const string &raw,const History& initial){
                 auto &b=words[j];
                 if(!allLower(b)||combined.size()+b.size()>90||oneOf(b,ambiguous)||
                     !dict.contractions(b).empty()||!dict.shortcuts(b).empty())break;
+                if(combined=="xian"&&b=="shi")break;
                 const int rank=dict.rank(b);
                 // English pronouns followed by a common English word
                 // ("you name", "you can") can also be a dictionary phrase.
@@ -381,7 +399,12 @@ Choice Engine::suggest(const string &raw,const History& initial){
             for(auto &r:patch)r.first=left+r.first+right;
         }
         auto next=at(end+1),after=at(end+2);
-        auto result=(merge||continuation)?chinese(combined,context,next,true,patch,merge):word(a,context,next,after);
+        auto result=writtenForm(dict,combined,context,next,[&](const string& s,const History& local){
+            if(!predictor.pronounceable(s))return wstring{};
+            return chinese(s,local,"",true).text;
+        });
+        if(result.text.empty())
+            result=(merge||continuation)?chinese(combined,context,next,true,patch,merge):word(a,context,next,after);
         if(result.text.empty())result.text=widen(combined);
         if(merge&&result.text==widen(combined)){
             // Never discard typed spaces when a tentative merge fails.
@@ -389,7 +412,7 @@ Choice Engine::suggest(const string &raw,const History& initial){
         }
         if(pos==0){
             bool ambiguousStart=oneOf(key,ambiguous)&&!std::all_of(a.begin(),a.end(),upper);
-            defer=(count==1&&context.englishRun==0&&(possibleInitial||titleLead||oneOf(a,"he women")))||
+            defer=(count==1&&result.defer)||(count==1&&context.englishRun==0&&(possibleInitial||titleLead||oneOf(a,"he women")))||
                   (ambiguousStart&&(count<2||(count<3&&oneOf(key,"its well ill shell lets hell"))))||
                   (end==count-1&&syllables&&count<10&&(strong||(!dict.rank(a)&&a.size()>1)||
                    ((key=="ai"||key=="you")&&context.englishRun==0)))||
@@ -399,7 +422,7 @@ Choice Engine::suggest(const string &raw,const History& initial){
                (predictor.needsObject(combined,context.cue)||ends(combined,"buke")||
                 endsAny(result.text,{L"自己想",L"你所",L"我所",L"他所",L"她所",L"们所"})))defer=true;
         }
-        bool separate=pos>0?!(han(out.text.back())&&han(result.text.front())):initial.gap&&!han(result.text.front());
+        bool separate=pos>0?!(han(out.text.back())&&han(result.text.front())):initial.gap&&!initial.spaceWritten&&!han(result.text.front());
         const auto prefix=out.text+(separate?L" ":L"");
         for(auto &old:out.options)old+=(separate?L" ":L"")+result.text;
         out.text=prefix+result.text;
@@ -410,6 +433,13 @@ Choice Engine::suggest(const string &raw,const History& initial){
         pos=end+1;
     }
     if(count>=2&&count<5&&oneOf(words.front(),"zhongwu zaoshang wanshang")&&predictor.syllable(words.back()))defer=true;
+    // Rare English nouns can be absent from the rank table. If the next
+    // word actually decoded as Latin, restore the indefinite article too.
+    // A Chinese continuation, e.g. 啊 你好, keeps the interjection.
+    if(count>=2&&words.front()=="a"&&out.text.size()>2&&out.text.compare(0,2,L"啊 ")==0&&
+       ((out.text[2]>=L'a'&&out.text[2]<=L'z')||(out.text[2]>=L'A'&&out.text[2]<=L'Z'))){
+        auto article=out.text;article[0]=L'a';out.choose(std::move(article));
+    }
     out.defer=defer&&raw.size()<76;
     if(out.text!=literal(raw,initial)) {
         if(out.options.size()>4)out.options.resize(4);
