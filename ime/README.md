@@ -1,4 +1,22 @@
-# Seam Input Method 4.1 beta 4
+# Seam Input Method 4.1 Beta 4 — Engineering Manual
+
+> The objective is to move language selection out of the user's workflow and into an inspectable native input engine.
+
+[Project overview in English](../README.md) · [简体中文项目说明](../README.zh-CN.md) · [Windows download](https://github.com/yshao641-eng/Seam/releases/tag/v4.1.0-beta.4)
+
+## Architecture at a glance
+
+| Layer | Responsibility | Implementation |
+| --- | --- | --- |
+| Native integration | Focus, composition, edit sessions and safe application of pending results | C++ Windows TSF service |
+| Language segmentation | Preserve raw keystrokes and find English/Pinyin boundaries | Keyboard, runs and forms modules |
+| Contextual ranking | Rank homophones using lexical, grammatical and semantic evidence | Quantized six-layer, 8M-parameter Pinyin Transformer; 98,000-term, 128-dimensional semantic index |
+| Editable writing | Proofreading and optional multiword or character-level revision | Writer, proof, review and candidate modules |
+| Verification | Automated regression checks, native-service probes and installer tests | 1,374 automated checks reported for Beta 4; see the evaluation notes |
+
+Design priorities are local inference, bounded waiting, cancellation of stale predictions, and preserving explicit user corrections. These describe the implemented architecture and intended behavior, not a guarantee of correctness in every host. The beta is unsigned and its compatibility on native Windows applications is still being validated.
+
+## Scope and operating instructions
 
 Seam is an offline Windows Text Services Framework (TSF) keyboard for English and Simplified Chinese. Type in a supported application and let the text settle in place. The native Windows text service works in the focused editor. It opens no candidate panel during ordinary typing and needs no launcher.
 

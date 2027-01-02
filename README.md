@@ -1,13 +1,24 @@
 <div align="center">
   <img src="ime/assets/seam.svg" width="86" alt="Seam">
   <h1>Seam</h1>
-  <p><b>One keyboard. Two languages. No manual switching.</b><br><sub>Our design goal for bilingual typing on Windows</sub></p>
+  <p><b>Make the language switch obsolete.</b><br><sub>One keyboard. Two languages. A single stream of thought.</sub></p>
   <p>想写中文就打拼音，想写英文就继续打。</p>
   <p><b>Windows 10 &amp; 11</b> · <b>English + 简体中文</b> · <b>Offline</b> · <b>4.1 beta 4</b></p>
   <p><a href="https://github.com/yshao641-eng/Seam/releases/tag/v4.1.0-beta.4"><b>Download Windows Beta 4</b></a> · <a href="README.zh-CN.md">简体中文</a> · <a href="#try-it">Try it</a> · <a href="ime/EVALUATION.md">Test results</a></p>
 </div>
 
-**You think in two languages. Your keyboard should keep up.**
+## The keyboard should follow your mind, not the other way around.
+
+Every time you switch input methods, software asks you to interrupt a thought simply because it changed language. Seam is built around a different premise: the keyboard should understand the flow of a sentence instead of forcing the human to manage language modes.
+
+**The ambition is a language-agnostic writing layer. English and Pinyin on Windows are the first frontier.**
+
+| Native by design | Intelligence on-device | Built to be tested |
+| --- | --- | --- |
+| C++ · Windows TSF | 8M-parameter local Transformer · 98K-term semantic index | 1,374 automated checks in Beta 4 |
+| Inline composition in supported apps | No account, API key or inference server | [Engineering evidence](ime/EVALUATION.md) · [Architecture](ime/README.md) |
+
+![Seam's native correction panel](ime/assets/review.png)
 
 Seam is an experimental Windows keyboard that reads English and tone-free Pinyin in the same sentence. It works through the Windows Text Services Framework. In supported apps, your words change in place as you type or pause. Choosing from a list is optional.
 
@@ -83,6 +94,12 @@ python3 ime/build.py --tests
 ```
 
 The installer is written to `ime/dist/Seam-Setup.exe`. [Build notes](ime/README.md) cover the native probes, optional resources and toolchain. [Third-party notices](THIRD_PARTY_NOTICES.txt) identify the licensed models, data and components. See [redistribution notes](RESOURCES.md) before packaging a build.
+
+## Where we are going
+
+Seam is pursuing a world where language is an attribute of what you write, not a mode you have to select. The next milestones are reliable native Windows compatibility, more robust mixed-language segmentation, transparent corrections, and independently reproducible testing.
+
+If this is the future of typing you want, **star the repository and help shape it with a small, reproducible example.**
 
 ## What still needs work
 
