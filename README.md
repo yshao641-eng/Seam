@@ -4,7 +4,7 @@
   <p><b>One keyboard. Two languages. No manual switching.</b><br><sub>Our design goal for bilingual typing on Windows</sub></p>
   <p>想写中文就打拼音，想写英文就继续打。</p>
   <p><b>Windows 10 &amp; 11</b> · <b>English + 简体中文</b> · <b>Offline</b> · <b>4.1 beta 4</b></p>
-  <p><a href="#try-it">Try it</a> · <a href="#how-it-works">How it works</a> · <a href="ime/EVALUATION.md">Test results</a> · <a href="ime/packaging/Read%20me.txt">中文指南</a></p>
+  <p><a href="https://github.com/yshao641-eng/Seam/releases/tag/v4.1.0-beta.4"><b>Download Windows Beta 4</b></a> · <a href="README.zh-CN.md">简体中文</a> · <a href="#try-it">Try it</a> · <a href="ime/EVALUATION.md">Test results</a></p>
 </div>
 
 **You think in two languages. Your keyboard should keep up.**
@@ -29,7 +29,7 @@ Seam is an experimental Windows keyboard that reads English and tone-free Pinyin
 
 1. Enable **Chinese (Simplified, China)** with Basic typing in Windows language settings. Keep your display language.
 2. If Seam is already installed, switch keyboards, uninstall Seam Input Method and restart Windows. Uninstalling clears saved words and settings for the uninstalling account.
-3. Build from source or use a trusted build of `Seam-Setup.exe`. The unsigned beta requests administrator approval to register the input service.
+3. [Download Beta 4](https://github.com/yshao641-eng/Seam/releases/tag/v4.1.0-beta.4) or build from source. The unsigned beta requests administrator approval to register the input service.
 4. Reopen your editor or browser. Click the language indicator on the Windows taskbar and select **Seam · English + 拼音**. Start with a blank document and type `nihao`.
 
 **Tap Shift** to accept the current text and hide the spelling hint, without adding a space or sending the message. The hint stays the same width as you type. Long spellings show their last letters. Tap **Ctrl** to see the full entry.
@@ -86,6 +86,6 @@ The installer is written to `ime/dist/Seam-Setup.exe`. [Build notes](ime/README.
 
 ## What still needs work
 
-The beta can misread names, change an intended English word or leave a long mixed run unconverted. A slow prediction can miss a boundary when you type quickly. The x64 Windows service passed a simulated editor test under Wine. Native Windows applications, including Firefox and Word, still need real-device verification. See [test results and known limits](ime/EVALUATION.md).
+The beta can misread names, change an intended English word or leave a long mixed run unconverted. A slow prediction can miss a boundary when you type quickly. The completed Beta 4 passed 1,374 automated checks. The x64 Windows service passed a simulated editor test under Wine. Native Windows applications, including Firefox and Word, still need real-device verification. See [test results and known limits](ime/EVALUATION.md).
 
 Found a wrong conversion? A short invented example helps. Include the keystrokes, expected result, actual result, Windows version and editor. Leave private messages, names and screenshots of sensitive text out of reports.
